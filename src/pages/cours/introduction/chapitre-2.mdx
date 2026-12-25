@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/Chapitre.astro
+num: 2
+titre: "Anatomie d’un robot"
+---
+
+## Objectifs
+Nommer les parties d’un bras, reconnaître les articulations, compter les degrés de liberté et lire les caractéristiques d’un robot.
+
+## La structure
+![Les parties d’un bras robotique](/img/cours1/anatomie.svg)
+
+Un bras robotique est une **chaîne** de pièces rigides, les **segments**, reliées par des **articulations**. La chaîne part de la **base**, fixée au sol, et se termine par **l’organe terminal** : pince, ventouse, torche ou pistolet. On distingue souvent le **porteur** (les premières articulations, qui placent l’outil) du **poignet** (les dernières, qui l’orientent).
+
+## Les articulations
+![Articulation rotoïde et articulation prismatique](/img/cours1/articulations.svg)
+
+| Articulation | Mouvement permis | Degrés de liberté |
+|---|---|---|
+| Rotoïde | Rotation autour d’un axe | 1 |
+| Prismatique | Translation le long d’une droite | 1 |
+| Hélicoïdale (vis) | Rotation et translation liées | 1 |
+| Cylindrique | Rotation et translation indépendantes | 2 |
+| Cardan | Rotations autour de 2 axes | 2 |
+| Rotule | Rotations autour de 3 axes | 3 |
+
+## Les degrés de liberté
+Le nombre de degrés de liberté est le nombre de valeurs indépendantes nécessaires pour décrire complètement la position du système. Un solide libre dans l’espace en a **6** : 3 pour sa position et 3 pour son orientation. Dans un plan, il n’en a que **3** : deux positions et un angle.
+
+### La formule de Grübler
+Pour un mécanisme, on peut les calculer :
+
+`ddl = m × (N − 1 − J) + somme des degrés de liberté des articulations`
+
+- m vaut 6 dans l’espace et 3 dans le plan ;
+- N est le nombre de corps, **base comprise** ;
+- J est le nombre d’articulations.
+
+**Exemple.** Un bras à 6 articulations rotoïdes compte N = 7 corps et J = 6. On obtient 6 × (7 − 1 − 6) + 6 = **6 degrés de liberté**. La formule suppose des contraintes indépendantes ; certains mécanismes particuliers font exception.
+
+Avec plus de degrés de liberté que la tâche n’en demande, le robot est dit **redondant** : il peut atteindre la même position de plusieurs façons et contourner un obstacle.
+
+## L’espace de travail
+C’est l’ensemble des points que l’organe terminal peut atteindre. Voici celui d’un bras plan à deux segments :
+
+![Espace de travail d’un bras plan à deux segments](/img/cours1/espace_travail.svg)
+
+La position de l’extrémité se calcule à partir des deux angles :
+
+`x = L1 × cos(θ1) + L2 × cos(θ1 + θ2)`
+
+`y = L1 × sin(θ1) + L2 × sin(θ1 + θ2)`
+
+C’est le **modèle géométrique direct**. Trouver les angles à partir d’une position voulue est le **problème inverse**, souvent plus difficile car il peut avoir plusieurs solutions.
+
+## Lire une fiche technique
+| Caractéristique | Définition | Attention à |
+|---|---|---|
+| Nombre d’axes | Articulations motorisées | Ce que la tâche demande vraiment |
+| Charge utile | Masse maximale portée | Elle inclut l’outil et la pièce |
+| Portée | Distance maximale atteinte | Les zones proches de la base sont limitées |
+| Répétabilité | Capacité à revenir au même point | Ce n’est pas la précision absolue |
+
+**Répétabilité et précision.** Un tireur qui place toutes ses flèches au même endroit, à côté du centre, est répétable mais peu précis. Un robot est souvent bien plus répétable que précis : c’est pourquoi on lui apprend des points sur place ou on le calibre.
+
+## À retenir
+- Segments, articulations, base, organe terminal.
+- Rotoïde et prismatique : 1 degré de liberté chacune.
+- 6 degrés de liberté pour toute position et orientation dans l’espace.
+
+## Exercice
+Un bras plan a des segments de 40 cm et 30 cm. Quels sont les rayons maximal et minimal de son espace de travail ? (Réponse : 70 cm et 10 cm.)
+
+## Pour aller plus loin
+K. Lynch et F. Park, *Modern Robotics*, chapitre 2 (espace des configurations, degrés de liberté, espace de travail).

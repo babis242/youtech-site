@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/Chapitre.astro
+num: 4
+titre: "Applications et conception"
+---
+
+## Objectifs
+Connaître les domaines d’application et suivre une démarche de conception en cinq étapes.
+
+## Où travaillent les robots ?
+| Secteur | Tâches | Robot fréquent |
+|---|---|---|
+| Automobile | Soudage, peinture, assemblage | Bras articulé |
+| Électronique | Pose et vissage de composants | SCARA |
+| Agroalimentaire | Tri, emballage | Delta |
+| Logistique | Transport, palettisation | Mobile, bras palettiseur |
+| Santé | Assistance chirurgicale, rééducation | Robots spécialisés |
+| Agriculture et inspection | Récolte, contrôle d’ouvrages | Mobile, drone |
+
+## Pourquoi robotiser ?
+**Répétabilité**, **cadence**, **qualité** et **sécurité**. Ce n’est pas toujours rentable : une petite série qui change chaque jour peut rester plus simple à faire à la main.
+
+## La démarche en cinq étapes
+![Les cinq étapes de conception](/img/cours1/demarche.svg)
+
+### 1. Définir le besoin
+Écrivez un cahier des charges avec des chiffres : masse et dimensions des pièces, cadence, précision, environnement, budget, personnes présentes.
+
+**Exemple de temps de cycle.** Pour 20 pièces par minute, le robot dispose de 60 ÷ 20 = **3 secondes** par pièce : aller, saisir, déplacer, déposer et revenir.
+
+### 2. Choisir le robot
+Vérifiez les axes, la portée, la répétabilité et surtout la charge. Une pince de 0,8 kg et une pièce de 1,5 kg demandent au moins 2,3 kg de charge utile. Gardez une marge, et vérifiez la courbe de charge du fabricant.
+
+### 3. Concevoir la cellule
+![Exemple de cellule robotisée vue de dessus](/img/cours1/cellule.svg)
+
+La cellule comprend le robot, l’outil, l’arrivée et le départ des pièces, les capteurs, la commande (souvent un automate) et les protections. La sécurité des robots industriels est encadrée par la norme **ISO 10218**.
+
+### 4. Simuler
+On construit un modèle 3D de la cellule pour vérifier que chaque point est atteignable, qu’il n’y a pas de collision et que le temps de cycle tient. Une simulation n’est fiable que si le modèle l’est : masses, dimensions et positions doivent être justes.
+
+### 5. Programmer et valider
+On teste d’abord à vitesse réduite, puis à vitesse réelle, y compris les cas anormaux : pièce absente, pièce de travers, arrêt d’urgence, coupure de courant.
+
+## À retenir
+- Le cahier des charges guide tous les choix.
+- Charge utile = outil + pièce, avec une marge.
+- Une erreur se corrige à moindre coût avant la construction.
+
+## Exercice
+Une cellule doit traiter 900 pièces par heure. Quel est le temps de cycle maximal ? (Réponse : 3600 ÷ 900 = 4 secondes.)
+
+## Pour aller plus loin
+K. Lynch et F. Park, *Modern Robotics*, chapitres 9 et 10 (génération de trajectoires et planification de mouvement).

@@ -1,0 +1,23 @@
+/* src/styles/global.css */
+@import 'tailwindcss';
+
+@theme {
+  --color-rouge: #ef233c;
+  --color-rose: #ec4899;
+  --color-bleu: #2563eb;
+  --color-orange: #f97316;
+  --color-nuit: #0f172a;
+
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-titre: 'Sora', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@utility texte-degrade {
+  background-image: linear-gradient(90deg, #ef233c, #ec4899, #2563eb, #f97316);
+  background-clip: text;
+  color: transparent;
+}

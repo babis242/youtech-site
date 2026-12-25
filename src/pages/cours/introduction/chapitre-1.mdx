@@ -1,0 +1,62 @@
+---
+layout: ../../../layouts/Chapitre.astro
+num: 1
+titre: "Qu’est-ce qu’un robot ?"
+---
+
+## Objectifs
+À la fin de ce chapitre, vous saurez définir un robot, le distinguer d’une machine automatique et expliquer ses trois fonctions.
+
+## D’où vient le mot « robot » ?
+Le mot apparaît en 1920 dans la pièce de théâtre *R.U.R.* de l’écrivain tchèque Karel Čapek. Il vient d’un mot tchèque, *robota*, qui désigne une corvée, un travail forcé. L’idée de départ est donc celle d’une machine qui travaille à la place des humains.
+
+Le passage de la fiction à l’usine se fait en 1961 : le robot Unimate est installé chez General Motors, aux États-Unis, pour manipuler des pièces métalliques très chaudes.
+
+## Une définition précise
+La norme ISO 8373 fixe le vocabulaire de la robotique. Sa définition classique du robot manipulateur industriel retient quatre idées :
+
+| Mot clé | Ce qu’il signifie | Exemple |
+|---|---|---|
+| Commandé automatiquement | Il exécute son mouvement sans qu’on le pilote à chaque instant | Un bras qui soude seul une carrosserie |
+| Reprogrammable | On peut changer son mouvement sans changer la machine | Le même bras palettise le lendemain |
+| Polyvalent | Il s’adapte à des tâches différentes, en changeant d’outil | Pince, ventouse, torche de soudage |
+| 3 axes ou plus | Il possède au moins 3 mouvements programmables | La plupart des bras en ont 6 |
+
+## Robot ou machine automatique ?
+Une machine à laver enchaîne des programmes prévus par le fabricant : laver, rincer, essorer. On choisit un programme, mais on ne lui apprend pas à plier le linge. Un robot, lui, reçoit de nouvelles trajectoires et de nouveaux outils. La frontière n’est pas toujours nette, mais deux questions aident à trancher :
+
+1. Peut-on lui donner une **nouvelle tâche** en le reprogrammant ?
+2. **Agit-il physiquement** sur son environnement ?
+
+Un logiciel de discussion peut être très « intelligent » sans être un robot, puisqu’il ne déplace rien.
+
+## Les trois fonctions : percevoir, décider, agir
+![La boucle perception, décision, action](/img/cours1/boucle.svg)
+
+### Percevoir
+Les capteurs se rangent en deux familles :
+
+- les capteurs **proprioceptifs** mesurent l’état du robot lui-même : angle des articulations (codeurs), vitesse, courant des moteurs ;
+- les capteurs **extéroceptifs** mesurent l’environnement : caméras, télémètres laser, capteurs de proximité ou de force.
+
+### Décider
+Le contrôleur compare la mesure à la consigne. L’écart entre les deux s’appelle **l’erreur**. Le contrôleur calcule alors la commande à envoyer aux moteurs pour la réduire.
+
+### Agir
+Les actionneurs sont le plus souvent des moteurs électriques, parfois des vérins pneumatiques ou hydrauliques. Un moteur tourne vite avec un couple faible. Un **réducteur** de rapport n divise sa vitesse par n et multiplie son couple par environ n (un peu moins à cause des pertes).
+
+**Exemple.** Un moteur fournit 0,5 N·m à 3000 tr/min. Avec un réducteur de rapport 100 et un rendement de 80 %, la sortie tourne à 30 tr/min et fournit 0,5 × 100 × 0,8 = **40 N·m**.
+
+## La boucle fermée
+Après avoir agi, le robot mesure de nouveau et corrige. C’est la **commande en boucle fermée**, répétée des centaines ou des milliers de fois par seconde. Sans retour de mesure (boucle ouverte), un choc ou une charge plus lourde que prévu passerait inaperçu.
+
+## À retenir
+- Un robot est une machine reprogrammable qui agit dans le monde physique.
+- Il perçoit, décide et agit, en boucle.
+- Sa forme dépend de sa mission : il n’a pas besoin de ressembler à un humain.
+
+## Exercice
+Un distributeur de billets est-il un robot ? Justifiez avec les deux questions ci-dessus.
+
+## Pour aller plus loin
+K. Lynch et F. Park, *Modern Robotics*, chapitre 1 (aperçu du domaine).

@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/Chapitre.astro
+num: 5
+titre: "Étude de cas : choisir un robot"
+---
+
+## La mission
+Prendre des pièces posées à plat sur une table et les déposer à un autre endroit de cette table : c’est le **pick-and-place**.
+
+## Étape 1 : décrire la tâche
+![Les coordonnées de la tâche](/img/cours1/coordonnees.svg)
+
+Il faut placer la pièce (x, y, z) et l’orienter autour de la verticale (θ). Elle reste à plat : les deux inclinaisons sont inutiles.
+
+## L’espace de la tâche et l’espace de travail
+Le livre de référence distingue deux notions souvent confondues :
+
+- **l’espace de la tâche** décrit ce que la tâche demande ; il se définit sans choisir de robot ;
+- **l’espace de travail** décrit ce que l’organe terminal du robot peut atteindre ; il dépend du robot.
+
+## Étape 2 : compter les degrés de liberté
+Quatre coordonnées à contrôler demandent **au moins 4 degrés de liberté**.
+
+## Étape 3 : comparer les familles
+| Robot | Degrés de liberté | Verdict |
+|---|---|---|
+| Cartésien 3 axes | 3 | Ne tourne pas la pièce |
+| Delta à 3 degrés de liberté | 3 | Ne tourne pas la pièce, sauf axe ajouté |
+| Bras 6 axes | 6 | Convient, mais plus complexe que nécessaire |
+| SCARA | 4 | Correspond exactement à la tâche |
+
+![Les quatre axes d’un robot SCARA](/img/cours1/scara.svg)
+
+Le **SCARA** combine trois rotations d’axes verticaux et une translation verticale.
+
+## Étape 4 : vérifier l’espace de travail
+Les zones de prise et de dépose doivent être atteignables. Pour un SCARA, on raisonne d’abord vu de dessus, comme pour un bras plan à deux segments : la distance r entre l’axe de base et le point visé doit être comprise entre les rayons minimal et maximal.
+
+**Exemple chiffré (valeurs choisies pour l’exercice).** Segments L1 = 30 cm et L2 = 25 cm : le robot atteint les points tels que 5 cm ≤ r ≤ 55 cm, hors butées. Une pièce en x = 40 cm, y = 30 cm est à r = 50 cm : elle est **atteignable**. Une pièce en x = 50 cm, y = 30 cm est à environ 58 cm : elle est **hors de portée**.
+
+## Et si la tâche change ?
+Pour peindre au pistolet, il faut la position (3 coordonnées) et la direction du jet (2 coordonnées). La rotation du pistolet autour de son jet ne compte pas : la tâche demande **5 coordonnées**. Un bras à 6 axes convient.
+
+## La méthode à retenir
+1. Décrire la tâche en coordonnées.
+2. Compter les degrés de liberté nécessaires.
+3. Choisir la famille qui les offre.
+4. Vérifier l’espace de travail, la charge et le temps de cycle.
+
+## Exercice
+Il faut maintenant poser la pièce sur un plan incliné, avec une orientation quelconque. Le SCARA convient-il encore ? (Non : il faut incliner la pièce, donc un bras à 6 axes.)
+
+## Source
+K. Lynch et F. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017, chapitre 2, section 2.5 (espace de la tâche et espace de travail).

@@ -1,0 +1,50 @@
+---
+layout: ../../../layouts/Chapitre.astro
+num: 3
+titre: "Les grandes familles de robots"
+---
+
+## Objectifs
+Reconnaître les six grandes familles, comprendre leurs compromis et en choisir une.
+
+![Six familles de robots](/img/cours1/familles.svg)
+
+## Le bras articulé
+Toutes ses articulations sont rotoïdes, généralement 6. Il se comporte comme un bras humain : épaule, coude, poignet. **Forces :** grande souplesse, orientation libre de l’outil. **Limites :** programmation et calculs plus complexes, précision qui diminue bras tendu. **Usages :** soudage, peinture, chargement de machines.
+
+## Le SCARA
+Son nom anglais signifie bras d’assemblage à compliance sélective : il est un peu souple horizontalement et raide verticalement, ce qui aide à insérer une pièce. Il a 4 axes. **Forces :** rapide et précis dans le plan. **Limite :** il ne peut pas incliner la pièce. **Usages :** électronique, petit assemblage, vissage.
+
+## Le robot delta
+Trois bras légers, mus par des moteurs fixés en haut, portent une plateforme qui reste toujours horizontale. C’est un robot **parallèle** : plusieurs chaînes soutiennent le même outil. **Forces :** très grandes cadences. **Limites :** petit volume de travail, faibles charges. **Usages :** tri et emballage alimentaire.
+
+## Le robot cartésien
+Trois axes linéaires perpendiculaires, X, Y et Z. Les coordonnées de l’outil correspondent directement aux positions des axes, d’où une programmation simple. **Forces :** rigidité, grandes surfaces. **Limite :** encombrement. **Usages :** impression 3D, découpe, stockage.
+
+## Le robot mobile
+Il se déplace sur roues, chenilles ou pattes. Il doit répondre à trois questions : où suis-je (localisation), à quoi ressemble le lieu (cartographie), par où passer (planification). Faire la carte et se situer en même temps s’appelle le **SLAM**. **Usages :** logistique, inspection, nettoyage.
+
+## Le robot collaboratif
+Le cobot est conçu pour partager l’espace avec des personnes : vitesse et force limitées, détection des contacts. Attention : travailler **sans cage** n’est possible qu’après une **analyse des risques** de toute l’application. Un cobot qui tient un couteau reste dangereux.
+
+## Comparer
+| Famille | Axes courants | Vitesse | Charge | Volume de travail |
+|---|---|---|---|---|
+| Bras articulé | 6 | Élevée | Faible à très élevée | Grand |
+| SCARA | 4 | Très élevée | Faible | Moyen |
+| Delta | 3 ou 4 | La plus élevée | Très faible | Petit |
+| Cartésien | 3 | Moyenne | Élevée | Selon les rails |
+| Mobile | Variable | Faible à moyenne | Variable | Non limité à un poste |
+| Cobot | 6 ou 7 | Modérée | Faible à moyenne | Moyen |
+
+Ce tableau donne des tendances : vérifiez toujours la fiche du modèle.
+
+## À retenir
+- Chaque famille est un compromis.
+- On part de la tâche, jamais du robot.
+
+## Exercice
+Quelle famille choisir pour placer 90 biscuits par minute dans des boîtes ? Et pour peindre une portière ? (Pistes : delta ; bras articulé.)
+
+## Pour aller plus loin
+K. Lynch et F. Park, *Modern Robotics*, chapitre 2 (exemples de mécanismes) et chapitre 7 (robots parallèles).
