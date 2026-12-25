@@ -1,0 +1,8 @@
+// wrangler.jsonc (à la racine du projet)
+{
+  "name": "youtech",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
