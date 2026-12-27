@@ -1,0 +1,50 @@
+---
+// src/components/ZoneAstuces.astro
+import { astuces, bientot } from '../data/astuces';
+import '../styles/astuces.css';
+const { titre = true } = Astro.props;
+const [une, ...autres] = astuces;
+---
+
+<section class="w az" id="astuces">
+  {titre && (
+    <div class="az-tete">
+      <span class="as-tag">✨ Nouveau</span>
+      <h2>Les <em>astuces IA</em> de tous les jours</h2>
+      <p>Des gestes simples, des prompts prêts à copier.</p>
+    </div>
+  )}
+
+  <a class="az-une" href={`/astuces/${une.slug}`}>
+    <div class="az-img">
+      <img src={une.image} alt="" loading="lazy" />
+      <span class="az-play">▶</span>
+    </div>
+    <div class="az-txt">
+      <span class="az-badge">À la une · {une.theme}</span>
+      <h3>{une.titre}</h3>
+      <p>{une.resume}</p>
+      <span class="az-go">Lire l’astuce · {une.lecture} <i>→</i></span>
+    </div>
+  </a>
+
+  {autres.length > 0 && (
+    <div class="az-grid">
+      {autres.map((a) => (
+        <a class="az-card" href={`/astuces/${a.slug}`}>
+          <b>{a.theme}</b><h4>{a.titre}</h4><span>{a.lecture} →</span>
+        </a>
+      ))}
+    </div>
+  )}
+
+  <div class="az-grid">
+    {bientot.map((b) => (
+      <div class="az-card soon" style={`--c:${b.c}`}>
+        <i>{b.icone}</i><h4>{b.titre}</h4><span>Bientôt</span>
+      </div>
+    ))}
+  </div>
+
+  {titre && <div class="az-all"><a class="btn" href="/astuces">Voir toutes les astuces →</a></div>}
+</section>
