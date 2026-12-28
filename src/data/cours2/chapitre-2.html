@@ -1,0 +1,156 @@
+<aside class="box objectifs"><p class="bt">Objectifs du chapitre</p>
+<ul>
+<li><p>expliquer le principe de la projection orthogonale ;</p></li>
+<li><p>disposer correctement les vues d’une pièce ;</p></li>
+<li><p>choisir la vue de face et le nombre de vues nécessaires ;</p></li>
+<li><p>lire les arêtes cachées, les axes et les perspectives ;</p></li>
+<li><p>reconstruire mentalement un volume à partir de ses vues.</p></li>
+</ul>
+</aside>
+<p>Une pièce est un volume ; une feuille est plane. Tout le problème de ce chapitre est de décrire le premier sur la seconde sans rien perdre, puis de faire le chemin inverse : retrouver le volume à partir des dessins.</p>
+<h2 id="du-volume-au-plan">Du volume au plan</h2>
+<h3 id="pourquoi-une-seule-vue-ne-suffit-pas">Pourquoi une seule vue ne suffit pas</h3>
+<p>La figure 2.1 montre trois solides différents : un prisme à base carrée, un cylindre et un prisme triangulaire. Regardés de face, tous trois donnent le même carré. La vue de face indique la largeur et la hauteur, mais elle ne dit rien de la <em>profondeur</em>. Il faut donc, en général, au moins une deuxième vue.</p>
+<figure><a href="/img/cours2/ch2_01_une_vue_ne_suffit_pas.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_01_une_vue_ne_suffit_pas.webp" alt="Trois volumes différents, une même vue de face" width="1426" height="663" loading="lazy"></a><figcaption><b>Figure 2.1</b> Trois volumes différents, une même vue de face</figcaption></figure>
+<h3 id="le-principe-de-la-projection-orthogonale">Le principe de la projection orthogonale</h3>
+<aside class="box definition"><p class="bt">Définition 2.1 · Projection orthogonale</p>
+<p>Représentation d’un objet sur un plan au moyen de droites parallèles entre elles et perpendiculaires à ce plan, appelées <em>projetantes</em>.</p>
+</aside>
+<p>Imaginons la pièce immobile et un écran placé derrière elle. De chaque point de la pièce part une droite perpendiculaire à l’écran ; le point d’arrivée est l’image du point. L’ensemble de ces images forme la <em>vue</em> (figure 2.2).</p>
+<p>Contrairement à une photographie, les projetantes ne convergent pas vers un œil. Il n’y a donc pas d’effet de perspective : un objet éloigné n’est pas dessiné plus petit.</p>
+<aside class="box propriete"><p class="bt">Règle 2.2</p>
+<p>Une face parallèle au plan de projection apparaît en <strong>vraie grandeur</strong>. Une face inclinée apparaît raccourcie. Une face perpendiculaire au plan se réduit à un segment.</p>
+</aside>
+<figure><a href="/img/cours2/ch2_02_principe_projection.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_02_principe_projection.webp" alt="La pièce, le plan de projection, les projetantes et la vue obtenue" width="1495" height="680" loading="lazy"></a><figcaption><b>Figure 2.2</b> La pièce, le plan de projection, les projetantes et la vue obtenue</figcaption></figure>
+<h2 id="la-disposition-des-vues">La disposition des vues</h2>
+<h3 id="les-six-vues-en-méthode-du-premier-dièdre">Les six vues en méthode du premier dièdre</h3>
+<p>On peut observer une pièce selon six directions, correspondant aux six faces d’un cube qui l’entourerait : face, arrière, gauche, droite, dessus et dessous (figure 2.3). Les vues ne sont pas placées au hasard sur la feuille.</p>
+<aside class="box propriete"><p class="bt">Règle 2.3 · Méthode du premier dièdre</p>
+<p>Chaque vue est placée du côté <strong>opposé</strong> à celui d’où l’on regarde : la vue de gauche se dessine à droite de la vue de face, la vue de dessus se dessine en dessous.</p>
+</aside>
+<p>On peut le comprendre ainsi : on pose la pièce sur la feuille dans la position de la vue de face, puis on la fait basculer d’un quart de tour vers la droite ; elle présente alors son côté gauche, à droite de sa position initiale.</p>
+<figure><a href="/img/cours2/ch2_03_les_6_vues.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_03_les_6_vues.webp" alt="Les six vues d’un support, en méthode du premier dièdre" width="1323" height="639" loading="lazy"></a><figcaption><b>Figure 2.3</b> Les six vues d’un support, en méthode du premier dièdre</figcaption></figure>
+<p>En pratique, on ne dessine presque jamais les six vues. On retient le <em>nombre minimal</em> de vues qui définit la pièce sans ambiguïté, le plus souvent la vue de face, la vue de gauche et la vue de dessus.</p>
+<h3 id="premier-dièdre-ou-troisième-dièdre">Premier dièdre ou troisième dièdre ?</h3>
+<p>Il existe deux conventions. La méthode du premier dièdre, décrite ci-dessus, est courante en Europe. La méthode du troisième dièdre, répandue en Amérique du Nord, place au contraire chaque vue du côté d’où l’on regarde : la vue de dessus est au-dessus. Les vues sont identiques ; seule leur disposition change. Un symbole normalisé, un tronc de cône vu de deux manières, indique la méthode employée (figure 2.4).</p>
+<aside class="box propriete"><p class="bt">Règle 2.4</p>
+<p>Avant de lire un plan, on vérifie toujours le symbole de projection placé près du cartouche.</p>
+</aside>
+<figure><a href="/img/cours2/ch2_04_1er_et_3e_diedre.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_04_1er_et_3e_diedre.webp" alt="Les deux méthodes de projection et leurs symboles" width="1600" height="673" loading="lazy"></a><figcaption><b>Figure 2.4</b> Les deux méthodes de projection et leurs symboles</figcaption></figure>
+<h2 id="construire-les-vues">Construire les vues</h2>
+<h3 id="choisir-la-vue-de-face">Choisir la vue de face</h3>
+<p>La vue de face, ou vue principale, n’est pas forcément la « façade » de l’objet. C’est celle que l’on choisit parce qu’elle apporte le plus d’informations. On applique trois critères :</p>
+<ol>
+<li><p>elle montre le mieux la forme caractéristique de la pièce ;</p></li>
+<li><p>elle contient le moins d’arêtes cachées possible ;</p></li>
+<li><p>elle présente la pièce dans sa position naturelle d’usage, de montage ou d’usinage.</p></li>
+</ol>
+<p>Sur le support étudié (figure 2.5), la vue qui montre le grand alésage et les trous de fixation est la meilleure. La vue de profil, utile pour la forme en L, sera placée à côté.</p>
+<figure><a href="/img/cours2/ch2_05_choisir_la_vue_de_face.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_05_choisir_la_vue_de_face.webp" alt="Trois choix possibles de vue principale" width="1600" height="614" loading="lazy"></a><figcaption><b>Figure 2.5</b> Trois choix possibles de vue principale</figcaption></figure>
+<h3 id="la-correspondance-entre-les-vues">La correspondance entre les vues</h3>
+<p>Les vues représentent la même pièce : un même point doit se retrouver aligné d’une vue à l’autre (figure 2.6).</p>
+<aside class="box propriete"><p class="bt">Règle 2.5 · Correspondance</p>
+<p>La vue de face et la vue de dessus ont les mêmes <strong>largeurs</strong>, alignées verticalement. La vue de face et la vue de gauche ont les mêmes <strong>hauteurs</strong>, alignées horizontalement. La vue de dessus et la vue de gauche ont les mêmes <strong>profondeurs</strong>.</p>
+</aside>
+<p>Les profondeurs ne sont pas alignées directement sur la feuille. Pour les reporter, on utilise une droite à 45° : une ligne de rappel partant de la vue de dessus est tracée horizontalement jusqu’à cette droite, puis renvoyée verticalement vers la vue de gauche. On peut aussi reporter les distances au compas.</p>
+<h5 id="construction-pas-à-pas.">Construction pas à pas.</h5>
+<ol>
+<li><p>Tracer l’encombrement de la vue de face, puis les axes.</p></li>
+<li><p>Dessiner la vue de face.</p></li>
+<li><p>Descendre des lignes de rappel verticales et construire la vue de dessus.</p></li>
+<li><p>Tirer des lignes de rappel horizontales, reporter les profondeurs et construire la vue de gauche.</p></li>
+<li><p>Ajouter les arêtes cachées, vérifier, puis repasser les contours en trait fort.</p></li>
+</ol>
+<figure><a href="/img/cours2/ch2_06_correspondance_des_vues.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_06_correspondance_des_vues.webp" alt="Lignes de rappel et droite à 45°" width="1462" height="690" loading="lazy"></a><figcaption><b>Figure 2.6</b> Lignes de rappel et droite à 45°</figcaption></figure>
+<h3 id="arêtes-cachées-axes-et-symétries">Arêtes cachées, axes et symétries</h3>
+<p>Une arête qui existe mais que la matière masque se trace en trait interrompu fin. Un trou qui traverse la pièce apparaît comme un cercle en trait fort dans la vue où on le voit de face, et comme deux traits interrompus dans les vues de côté. Tout élément de révolution reçoit un axe, en trait mixte fin ; pour un cercle, on trace deux axes perpendiculaires. L’axe dépasse légèrement de la pièce (figure 2.7).</p>
+<aside class="box propriete"><p class="bt">Règle 2.6</p>
+<p>Les arêtes cachées aident à comprendre, mais leur accumulation rend la vue illisible. Lorsque l’intérieur est complexe, on préfère une coupe (chapitre 3).</p>
+</aside>
+<figure><a href="/img/cours2/ch2_07_aretes_cachees_et_axes.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_07_aretes_cachees_et_axes.webp" alt="Vue de dessus commentée" width="1600" height="594" loading="lazy"></a><figcaption><b>Figure 2.7</b> Vue de dessus commentée</figcaption></figure>
+<h2 id="vues-particulieres-et-perspectives">Vues particulières et perspectives</h2>
+<h3 id="la-vue-auxiliaire">La vue auxiliaire</h3>
+<p>Une face inclinée apparaît déformée dans les vues habituelles : un cercle y devient une ellipse, une longueur y est raccourcie. On la représente alors par une <strong>vue auxiliaire</strong>, obtenue en regardant perpendiculairement à cette face. La direction d’observation est indiquée par une flèche et une lettre (ici F), reprises au-dessus de la vue. Lorsque la vue est tournée sur la feuille pour faciliter la lecture, un symbole de rotation et l’angle le précisent. On ne dessine souvent que la partie utile : c’est une <em>vue partielle</em> (figure 2.8).</p>
+<figure><a href="/img/cours2/ch2_08_vue_auxiliaire.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_08_vue_auxiliaire.webp" alt="La face inclinée de la nervure, en vraie grandeur" width="1503" height="529" loading="lazy"></a><figcaption><b>Figure 2.8</b> La face inclinée de la nervure, en vraie grandeur</figcaption></figure>
+<h3 id="les-perspectives-iso-5456-3">Les perspectives (ISO 5456-3)</h3>
+<p>Une perspective montre la pièce en volume sur une seule image. Elle aide à comprendre, mais on n’y porte généralement pas les cotes de fabrication : les vues restent la référence. Trois types sont courants (figure 2.9).</p>
+<div class="center">
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Perspective</strong></th>
+<th style="text-align: left;"><strong>Direction des axes</strong></th>
+<th style="text-align: left;"><strong>Réductions</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Isométrique</td>
+<td style="text-align: left;">deux axes à 30° de l’horizontale</td>
+<td style="text-align: left;">identiques sur les 3 axes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dimétrique</td>
+<td style="text-align: left;">axes à environ 7° et 42°</td>
+<td style="text-align: left;">un axe réduit de moitié</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cavalière (cabinet)</td>
+<td style="text-align: left;">face de face, fuyantes à 45°</td>
+<td style="text-align: left;">fuyantes réduites de moitié</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>L’isométrie est la plus employée : les trois directions de la pièce y ont la même importance. La perspective cavalière est la plus rapide à tracer à la main, puisque la face avant reste en vraie grandeur.</p>
+<figure><a href="/img/cours2/ch2_09_les_perspectives.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_09_les_perspectives.webp" alt="Le même support dans les trois perspectives" width="1600" height="612" loading="lazy"></a><figcaption><b>Figure 2.9</b> Le même support dans les trois perspectives</figcaption></figure>
+<h2 id="des-vues-au-volume">Des vues au volume</h2>
+<h3 id="la-méthode-en-quatre-temps">La méthode en quatre temps</h3>
+<p>Lire un plan, c’est reconstruire la pièce. On procède comme un usineur, qui part d’un bloc et fait apparaître les formes (figure 2.10).</p>
+<ol>
+<li><p><strong>L’encombrement</strong> : le parallélépipède qui contient la pièce, déduit des plus grandes dimensions.</p></li>
+<li><p><strong>Les volumes principaux</strong> : ici, une semelle horizontale et une paroi verticale, qui forment un profil en L.</p></li>
+<li><p><strong>Les formes secondaires</strong> : la nervure, qui raidit l’angle entre la semelle et la paroi.</p></li>
+<li><p><strong>Les détails</strong> : les perçages, sept au total.</p></li>
+</ol>
+<p>À chaque étape, on vérifie dans <em>toutes</em> les vues : un rectangle vu de face peut être une bosse, un creux ou un trou carré ; seule une autre vue permet de trancher.</p>
+<figure><a href="/img/cours2/ch2_10_methode_vues_volume.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_10_methode_vues_volume.webp" alt="Reconstruction du support en quatre temps" width="1600" height="576" loading="lazy"></a><figcaption><b>Figure 2.10</b> Reconstruction du support en quatre temps</figcaption></figure>
+<h2 id="bilan-et-exercices">Bilan et exercices</h2>
+<aside class="box erreurs"><p class="bt">Erreurs fréquentes</p>
+<ul>
+<li><p>placer une vue du mauvais côté en mélangeant les deux méthodes ;</p></li>
+<li><p>décaler les vues, qui ne sont alors plus alignées ;</p></li>
+<li><p>oublier une arête cachée ou un axe ;</p></li>
+<li><p>conclure à partir d’une seule vue.</p></li>
+</ul>
+</aside>
+<aside class="box essentiel"><p class="bt">À retenir</p>
+<ul>
+<li><p>Projetantes parallèles entre elles et perpendiculaires au plan.</p></li>
+<li><p>Premier dièdre : vue de gauche à droite, vue de dessus en dessous.</p></li>
+<li><p>Vue de face : la plus informative.</p></li>
+<li><p>Largeurs, hauteurs et profondeurs se correspondent d’une vue à l’autre.</p></li>
+<li><p>Encombrement, volumes, formes, détails : on lit du général au particulier.</p></li>
+</ul>
+</aside>
+<aside class="box exercice"><p class="bt">Exercice 2.1 · Trouver la vue de dessus</p>
+<p>Observer la pièce et sa vue de face (figure 2.11), puis choisir la vue de dessus correcte parmi A, B, C et D (méthode du premier dièdre).</p>
+</aside>
+<figure><a href="/img/cours2/ch2_11_exercice.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_11_exercice.webp" alt="Énoncé" width="1600" height="719" loading="lazy"></a><figcaption><b>Figure 2.11</b> Énoncé</figcaption></figure>
+<details class="corr"><summary>Voir le corrigé</summary>
+<p>La bonne réponse est <strong>B</strong>. Le bloc haut est à gauche et en arrière : en premier dièdre, il apparaît en haut à gauche de la vue de dessus. Le petit bloc est à droite et vers l’avant : il apparaît en bas à droite (figure 2.12).</p>
+<figure><a href="/img/cours2/ch2_12_corrige.webp" target="_blank" rel="noopener"><img src="/img/cours2/ch2_12_corrige.webp" alt="Corrigé
+" width="1600" height="720" loading="lazy"></a><figcaption><b>Figure 2.12</b> Corrigé</p>
+</details></figcaption></figure>
+<aside class="box exercice"><p class="bt">Exercice 2.2 · Dimensions des vues</p>
+<p>Un parallélépipède mesure 100 mm de largeur, 60 mm de profondeur et 40 mm de hauteur. Donner les dimensions des rectangles obtenus en vue de face, de dessus et de gauche.</p>
+</aside>
+<details class="corr"><summary>Voir le corrigé</summary>
+<p>Vue de face : <span class="math inline" role="img" aria-label="100 \times 40"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="8.422ex" height="1.581ex" role="img" focusable="false" viewBox="0 -677 3722.4 699"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1000,0)"></path></g><g data-mml-node="mo" transform="translate(1722.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(2722.4,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span> (largeur, hauteur). Vue de dessus : <span class="math inline" role="img" aria-label="100 \times 60"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="8.422ex" height="1.557ex" role="img" focusable="false" viewBox="0 -666 3722.4 688"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(1000,0)"></path></g><g data-mml-node="mo" transform="translate(1722.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(2722.4,0)"><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span> (largeur, profondeur). Vue de gauche : <span class="math inline" role="img" aria-label="60 \times 40"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="7.291ex" height="1.581ex" role="img" focusable="false" viewBox="0 -677 3222.4 699"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g><g data-mml-node="mo" transform="translate(1222.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(2222.4,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span> (profondeur, hauteur).</p>
+</details>
+<aside class="box exercice"><p class="bt">Exercice 2.3 · Choisir les vues</p>
+<p>Un cylindre plein de diamètre 40 mm et de longueur 60 mm est posé avec son axe horizontal. Décrire ses vues et indiquer combien sont nécessaires.</p>
+</aside>
+<details class="corr"><summary>Voir le corrigé</summary>
+<p>Dans la direction de l’axe, on voit un cercle de diamètre 40 ; perpendiculairement à l’axe, un rectangle de <span class="math inline" role="img" aria-label="60 \times 40"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="7.291ex" height="1.581ex" role="img" focusable="false" viewBox="0 -677 3222.4 699"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g><g data-mml-node="mo" transform="translate(1222.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"></path></g><g data-mml-node="mn" transform="translate(2222.4,0)"><path data-c="34" d="M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z"></path><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></span> traversé par un axe. Une seule vue rectangulaire suffit si le symbole Ø accompagne la cote de 40 : il indique à lui seul que la section est circulaire.</p>
+</details>

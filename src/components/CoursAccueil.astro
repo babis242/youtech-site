@@ -1,0 +1,47 @@
+---
+// src/components/CoursAccueil.astro : page de présentation d'un cours
+import CoursBase from '../layouts/CoursBase.astro';
+import Video from './Video.astro';
+const { title, description, avant, accent, accroche, video, infos, intro, acquis, cartes, pdf, playlist, memo } = Astro.props;
+---
+<CoursBase title={title} description={description}>
+<header class="hero"><div class="w">
+  <div class="crumb"><a href="/cours">Cours</a> / <a href="/cours/robotique">Robotique</a> / <b>{avant} {accent}</b></div>
+  <div class="hgrid">
+    <div>
+      <span class="pill">Cours gratuit</span>
+      <h1>{avant} <em>{accent}</em></h1>
+      <p class="lead">{accroche}</p>
+      <div class="tags">{infos.map((t) => <span>{t}</span>)}</div>
+      <div class="acts">
+        <a class="btn" href={cartes[0].href}>Commencer le cours →</a>
+        {pdf && <a class="btn ghost" href={pdf} download>⤓ Télécharger le PDF</a>}
+      </div>
+    </div>
+    <div class="hvid"><Video id={video} titre={`Introduction : ${avant} ${accent}`} /><p>▶ La vidéo d’introduction</p></div>
+  </div>
+</div></header>
+<main class="w">
+  <section class="mini">
+    <div><h2>De quoi parle ce cours ?</h2>{intro.map((p) => <p>{p}</p>)}</div>
+    <div class="acquis"><h3>Vous saurez</h3><ul>{acquis.map((a) => <li>{a}</li>)}</ul></div>
+  </section>
+  <section id="programme">
+    <h2>Le programme</h2><p class="sub">Choisissez un chapitre : la vidéo et le cours détaillé sont sur la même page.</p>
+    <div class="grid">
+      {cartes.map((c) => (
+        <a class="card" href={c.href} style={`--c:${c.couleur}`}>
+          <div class="thumb"><img src={c.image} alt="" loading="lazy" /><span>{c.duree}</span></div>
+          <div class="cbody"><b>{c.etiquette}</b><h3>{c.titre}</h3><p>{c.desc}</p><span class="go">Ouvrir le chapitre →</span></div>
+        </a>
+      ))}
+      {memo && (<a class="card memo" href={memo.href}><div class="cbody"><b>Annexe</b><h3>{memo.titre}</h3><p>{memo.desc}</p><span class="go">Consulter →</span></div></a>)}
+    </div>
+  </section>
+  <slot />
+  <div class="band">
+    <div><h2>Gardez le cours avec vous</h2><p>{pdf ? 'Le support PDF complet, et toutes les vidéos réunies dans une playlist.' : 'Toutes les vidéos réunies dans une playlist.'}</p></div>
+    <div class="acts">{pdf && <a class="btn" href={pdf} download>⤓ Télécharger le PDF</a>}<a class="btn white" href={playlist} target="_blank" rel="noopener">Voir la playlist YouTube</a></div>
+  </div>
+</main>
+</CoursBase>

@@ -1,0 +1,23 @@
+---
+// src/pages/cours/dessin-technique/[chapitre].astro : les 6 chapitres et l'aide-mémoire
+import Lecon from '../../../components/Lecon.astro';
+import { chapitres, memo, pdf, base } from '../../../data/dessin';
+
+export function getStaticPaths() {
+  return [...chapitres, memo].map((c) => ({ params: { chapitre: c.slug } }));
+}
+const contenus = import.meta.glob('../../../data/cours2/*.html', { query: '?raw', import: 'default', eager: true });
+const { chapitre } = Astro.params;
+const liste = [...chapitres, memo];
+const i = liste.findIndex((c) => c.slug === chapitre);
+const c = liste[i];
+const contenu = contenus[`../../../data/cours2/${chapitre}.html`] as string;
+const lien = (x) => x && { href: `${base}/${x.slug}`, t: x.n ? `Chapitre ${x.n}` : x.titre };
+const menu = liste.map((x) => ({ href: `${base}/${x.slug}`, num: x.n ?? '★', titre: x.titre }));
+---
+<Lecon cours="Dessin technique" base={base} etiquette={c.n ? `Chapitre ${c.n} sur ${chapitres.length}` : 'Annexe'}
+  titre={c.titre} desc={c.desc} video={c.video} duree={c.duree} pdf={pdf}
+  chapitres={menu} courant={`${base}/${chapitre}`} sections={c.sections}
+  prec={lien(liste[i - 1])} suiv={lien(liste[i + 1])}>
+  <Fragment set:html={contenu} />
+</Lecon>

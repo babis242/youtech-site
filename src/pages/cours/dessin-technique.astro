@@ -1,0 +1,20 @@
+---
+// src/pages/cours/dessin-technique.astro
+import CoursAccueil from '../../components/CoursAccueil.astro';
+import { chapitres, memo, intro, pdf, playlist, base } from '../../data/dessin';
+const couleurs = ['#2563eb', '#f97316', '#ec4899', '#16a34a', '#7c3aed', '#ef233c'];
+const cartes = chapitres.map((c, i) => ({ href: `${base}/${c.slug}`, image: c.image, duree: c.duree, titre: c.titre, desc: c.desc, etiquette: `Chapitre ${c.n}`, couleur: couleurs[i] }));
+---
+<CoursAccueil
+  title="Cours de dessin technique : lire et réaliser un plan | YouTech"
+  description="Cours gratuit de dessin technique : 6 chapitres en vidéo, le cours détaillé illustré, des exercices corrigés et le support PDF."
+  avant="Dessin" accent="technique"
+  accroche="Lire un plan, le réaliser et le spécifier : le langage commun de celui qui conçoit, de celui qui fabrique et de celui qui contrôle."
+  video={intro.video}
+  infos={['Débutant à intermédiaire', '6 chapitres', '7 vidéos', 'Exercices corrigés', 'PDF inclus']}
+  intro={['Un robot n’est pas seulement un programme et des moteurs : c’est d’abord un assemblage de pièces qui doivent s’emboîter, tourner et résister. Entre l’idée et la pièce posée sur l’établi, un document porte toute l’information : le dessin technique.',
+    'Le cours part des bases et va jusqu’à la spécification géométrique. Un fil rouge, l’ensemble moteur d’une articulation de robot, accompagne les six chapitres et se termine par le dessin complet de son arbre.']}
+  acquis={['Lire un plan avec une méthode constante', 'Représenter une pièce en vues et en coupes', 'Coter et choisir un ajustement ISO', 'Spécifier la géométrie d’une pièce', 'Rédiger un dessin de définition complet']}
+  cartes={cartes} pdf={pdf} playlist={playlist}
+  memo={{ href: `${base}/${memo.slug}`, titre: memo.titre, desc: memo.desc }}
+/>

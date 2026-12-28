@@ -1,0 +1,5 @@
+---
+// src/components/Video.astro
+const { id, titre } = Astro.props;
+---
+<div class="ecran">{id ? (<iframe src={'https://www.youtube-nocookie.com/embed/' + id} title={titre} loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>) : (<span>Vidéo bientôt disponible</span>)}</div>

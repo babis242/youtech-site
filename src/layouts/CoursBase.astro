@@ -1,0 +1,29 @@
+---
+// src/layouts/CoursBase.astro : en-tête, menu, contact et pied de page communs aux cours
+import { contact } from '../data/contact';
+import '../styles/cours.css';
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+</head><body>
+<div class="top"><nav><a class="logo" href="/"><img src="/logo.png" alt="" width="44" height="44"><span>YouTech</span></a>
+<div class="links"><a href="/cours">Cours</a><a href="/#astuces">Astuces IA</a><a href="/formations">Formations</a><a href="/#realisations">Projets</a><a href="/#expertises">Services</a></div>
+<a class="btn dark" href="/contact">Me contacter</a></nav></div>
+<slot />
+<section class="w" id="contact"><div class="ct">
+<div><h2>Un cours, une formation ou un projet ?</h2><p>Trois lignes suffisent. Je reviens vers vous avec une première piste.</p><p><a href={contact.mailto}>{contact.email}</a><br>WhatsApp : <a href={contact.wa}>{contact.watxt}</a></p></div>
+<form id="f" data-mail={contact.email} data-wa={contact.wa}><label>Votre nom<input id="nom" required></label><label>Votre message<textarea id="msg" rows="4" required></textarea></label>
+<div class="fbt"><button class="btn">Envoyer par email</button><button type="button" class="btn wa" id="wa">Écrire sur WhatsApp</button></div><output id="out">Votre messagerie s'ouvre avec le message prêt à envoyer.</output></form>
+</div>
+<footer><span>© 2026 YouTech</span><span class="fs"><a href={contact.youtube}>YouTube</a><a href={contact.tiktok}>TikTok</a><a href={contact.facebook}>Facebook</a><a href={contact.x}>X</a><a href="/contact">Contact</a></span></footer></section>
+<script is:inline>
+(()=>{const f=document.getElementById('f'),o=document.getElementById('out'),T=()=>'Bonjour, je suis '+nom.value+'.\n\n'+msg.value;
+f.addEventListener('submit',e=>{e.preventDefault();location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Demande depuis le site')+'&body='+encodeURIComponent(T());o.textContent='Votre messagerie s\'ouvre. Sinon, écrivez à '+f.dataset.mail+'.'});
+document.getElementById('wa').onclick=()=>{if(!f.reportValidity())return;open(f.dataset.wa+'?text='+encodeURIComponent(T()),'_blank','noopener')}})();
+</script>
+</body></html>

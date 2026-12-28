@@ -1,0 +1,37 @@
+---
+// src/components/Lecon.astro : page d'un chapitre (titre, description, vidéo, contenu, PDF)
+import CoursBase from '../layouts/CoursBase.astro';
+import Video from './Video.astro';
+const { cours, base, etiquette, titre, desc, video, duree, pdf, chapitres, courant, sections = [], prec, suiv } = Astro.props;
+---
+<CoursBase title={`${titre} | ${cours} | YouTech`} description={desc}>
+<div class="progress" id="progress"></div>
+<header class="lhead"><div class="w">
+  <div class="crumb"><a href="/cours">Cours</a> / <a href={base}>{cours}</a> / <b>{etiquette}</b></div>
+  <span class="pill">{etiquette}{duree && ` · vidéo de ${duree}`}</span>
+  <h1>{titre}</h1>
+  <p class="lead">{desc}</p>
+</div></header>
+<div class="w lgrid">
+  <aside class="side">
+    {pdf && <a class="btn full pdf" href={pdf} download>⤓ Télécharger le PDF</a>}
+    <nav class="chaps" aria-label="Chapitres du cours">
+      <a href={base} class="som">← Présentation du cours</a>
+      {chapitres.map((c) => (<a href={c.href} aria-current={c.href === courant ? 'page' : undefined}><i>{c.num}</i><span>{c.titre}</span></a>))}
+    </nav>
+  </aside>
+  <article>
+    {video !== undefined && <Video id={video} titre={titre} />}
+    {sections.length > 0 && (<nav class="plan" aria-label="Dans ce chapitre"><b>Dans ce chapitre</b><ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.t}</a></li>)}</ol></nav>)}
+    <div class="txt"><slot /></div>
+    {pdf && (<div class="band petit"><div><h2>Le cours en PDF</h2><p>Tous les chapitres, les figures et les exercices corrigés.</p></div><a class="btn" href={pdf} download>⤓ Télécharger le PDF</a></div>)}
+    <div class="pn">
+      {prec ? <a class="btn ghost" href={prec.href}>← {prec.t}</a> : <span></span>}
+      {suiv && <a class="btn" href={suiv.href}>{suiv.t} →</a>}
+    </div>
+  </article>
+</div>
+<script is:inline>
+(()=>{const p=document.getElementById('progress');const m=()=>{const h=document.documentElement;p.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'};addEventListener('scroll',m,{passive:true});m()})();
+</script>
+</CoursBase>
