@@ -1,0 +1,85 @@
+---
+// src/pages/astuces/ecrire-a-son-chef.astro
+import { contact } from '../../data/contact';
+import '../../styles/astuces.css';
+---
+
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Écrire à son chef avec l’IA | YouTech</title>
+<meta name="description" content="Absence, retard, congé : écrivez un message poli à votre chef avec l’IA, avec des prompts à copier.">
+<style is:inline>
+/* plan: studio tech sur blanc. héro = poste de simulation vivant, une couleur par expertise */
+:root{color-scheme:light;--bg:#fff;--soft:#f7f7f9;--ink:#0d1020;--mut:#000000;--line:#e9eaef;--r:#ef233c;--p:#ec4899;--b:#2563eb;--o:#f97316;
+--fd:"Sora",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--fb)}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.14;text-wrap:balance;margin:0;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding:0 20px}.sec{padding-block:80px}.sec h2{font-size:clamp(28px,3.6vw,44px);max-width:22ch}.sub{color:var(--mut);margin:12px 0 38px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--fb);padding:13px 22px;border-radius:12px;border:1px solid var(--r);background:var(--r);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(239,35,60,.55)}.btn.o{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+</head><body>
+
+<style is:inline>
+.top{position:sticky;top:0;z-index:5;padding:18px 20px 0;pointer-events:none}
+nav{pointer-events:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 10px 10px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px -22px rgba(13,16,32,.28)}
+.logo{display:flex;align-items:center;gap:12px;font:600 16px var(--fd);white-space:nowrap;justify-self:start}
+.logo img{width:44px;height:44px;object-fit:contain}
+.links{display:flex;gap:4px}
+.links a{font-size:15px;font-weight:500;padding:9px 16px;border-radius:11px;transition:background .2s,color .2s}
+.links a:hover{background:#fdf0f4;color:#be123c}
+nav .btn{justify-self:end;padding:11px 20px;background:var(--ink);border-color:var(--ink);white-space:nowrap}
+nav .btn:hover{background:var(--r);border-color:var(--r)}
+#cours,#logiciels,#formations,#expertises,#realisations,#processus,#faq,#contact{scroll-margin-top:80px}
+@media(max-width:1080px){.links{display:none}nav{grid-template-columns:1fr auto}}
+@media(max-width:520px){.top{padding:12px 12px 0}.logo span{display:none}nav .btn{padding:10px 14px}}
+</style>
+<div class="top"><nav><a class="logo" href="/"><img src="/logo.png" alt="" width="44" height="44"><span>YouTech</span></a>
+<div class="links"><a href="/cours">Cours</a><a href="/astuces">Astuces IA</a><a href="/formations#logiciels">Logiciels</a><a href="/formations">Formations</a><a href="/#realisations">Projets</a><a href="/#expertises">Services</a></div>
+<a class="btn" href="/contact">Me contacter</a></nav></div>
+<header class="as-cover"><div class="w as-cg"><div><a href="/astuces" class="retour">← Toutes les astuces</a><span class="as-tag">✉️ Au travail · 4 min</span>
+<h1>Écrire à son <em>chef</em> avec l’IA</h1><p>« Je viens pas demain » : voici comment transformer ce message en un message clair et poli, en trois étapes.</p><a class="btn" href="#etapes">Voir la méthode ↓</a></div>
+<figure><img src="/img/astuces/message-chef.jpg" alt="Un ingénieur sourit en lisant son téléphone dans un atelier de robotique"><div class="appel"><i>✉️</i><span><b>MESSAGE AU CHEF</b>Poli et clair<small>Relu avant envoi</small></span></div></figure></div></header>
+<article class="as-art">
+<p class="chapo">La vidéo vous montre le geste. Ici, vous avez la méthode complète : la demande à copier, des exemples pour les situations courantes et les points à vérifier avant d’envoyer.</p>
+<nav class="sommaire" aria-label="Sommaire"><a href="#probleme">Le problème</a><a href="#etapes">La méthode</a><a href="#message">Un bon message</a><a href="#exemples">Exemples</a><a href="#ton">Changer le ton</a><a href="#verifier">Avant d’envoyer</a><a href="#faq">Questions</a></nav>
+<h2 class="t" id="probleme">Pourquoi « je viens pas demain » pose problème</h2>
+<div class="sms"><small>MESSAGE À ÉVITER</small><p><mark>Je viens pas demain.</mark></p></div>
+<p>Ce message n’a ni salutation ni formule de politesse. Il ne dit pas si c’est une demande ou une annonce, et ne propose rien pour le travail prévu. Votre chef peut le trouver sec.</p>
+<h2 class="t" id="etapes">La méthode en 3 étapes</h2>
+<p>Ouvrez l’application d’IA que vous avez déjà : Gemini, ChatGPT, Claude, Copilot ou Meta AI. Si écrire est difficile, dictez avec le micro du clavier.</p>
+<section class="etape"><div class="num">1</div><div class="corps"><h3>Écrivez votre message, comme il vient</h3><p>Ne cherchez pas les belles phrases. Notez seulement ce que vous voulez dire : <b>« Je viens pas demain. »</b></p></div></section>
+<section class="etape"><div class="num">2</div><div class="corps"><h3>Demandez à l’IA de le corriger</h3><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Corrige ce message pour mon chef : « Je viens pas demain. » Rends-le poli, clair et court. N’ajoute aucune information que je ne t’ai pas donnée.</p><button class="cp" type="button">📋 Copier le prompt</button></div><div class="ia"><small>✨ EXEMPLE DE RÉPONSE</small><p class="phrase">« Bonjour Monsieur, je ne pourrai pas venir demain. Merci de votre compréhension. »</p></div><p>La dernière phrase de la demande est importante : sans elle, l’IA peut inventer une raison ou une promesse.</p></div></section>
+<section class="etape"><div class="num">3</div><div class="corps"><h3>Relisez, puis envoyez</h3><p>Vérifiez la date, le nom et le ton. Corrigez ce qui ne vous ressemble pas, puis envoyez le message vous-même.</p></div></section>
+<h2 class="t" id="message">Les 4 parties d’un bon message</h2>
+<div class="formes"><div style="--c:#ef233c"><i>👋</i><b>La salutation</b><p>« Bonjour Monsieur » ou « Bonjour Madame ».</p></div><div style="--c:#2563eb"><i>📅</i><b>Le fait et la date</b><p>Ce qui se passe, et quel jour exactement.</p></div><div style="--c:#f97316"><i>🤝</i><b>La suite</b><p>Ce qui est prévu pour le travail, seulement si c’est vrai.</p></div><div style="--c:#ec4899"><i>🙏</i><b>La politesse</b><p>« Merci de votre compréhension » ou « Cordialement ».</p></div></div>
+<h2 class="t" id="exemples">Exemples prêts à adapter</h2>
+<p>Remplacez les parties entre crochets par vos vraies informations.</p>
+<div class="cas"><h3>🚫 Absence</h3><p><b>❌ À éviter :</b> Je viens pas demain.</p><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Écris un message poli à mon chef : je serai absent le [date]. Raison à mentionner : [raison, ou « aucune »]. Court, sans rien inventer.</p><button class="cp" type="button">📋 Copier le prompt</button></div><div class="ia"><small>✨ EXEMPLE DE RÉPONSE</small><p>« Bonjour Monsieur, je serai absent le [date]. Merci de votre compréhension. »</p></div></div>
+<div class="cas"><h3>⏰ Retard</h3><p><b>❌ À éviter :</b> Je suis en retard.</p><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Écris un message poli à mon chef : j’aurai du retard aujourd’hui et j’arriverai vers [heure]. Court, sans rien inventer.</p><button class="cp" type="button">📋 Copier le prompt</button></div><div class="ia"><small>✨ EXEMPLE DE RÉPONSE</small><p>« Bonjour Madame, j’aurai du retard ce matin. Je pense arriver vers [heure]. Je vous prie de m’en excuser. »</p></div></div>
+<div class="cas"><h3>🌴 Demande de congé</h3><p><b>❌ À éviter :</b> Je prends congé la semaine prochaine.</p><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Écris à mon chef pour demander un congé du [date] au [date]. C’est une demande, pas une annonce. Poli et court.</p><button class="cp" type="button">📋 Copier le prompt</button></div><div class="ia"><small>✨ EXEMPLE DE RÉPONSE</small><p>« Bonjour Monsieur, serait-il possible de prendre un congé du [date] au [date] ? Je reste disponible pour organiser mon travail avant mon départ. Cordialement. »</p></div></div>
+<div class="limite"><b>Prévenir n’est pas obtenir une autorisation.</b> Pour un congé ou une absence, suivez la règle de votre entreprise : formulaire, délai, justificatif. Attendez la réponse avant de considérer que c’est accordé.</div>
+<h2 class="t" id="ton">Ajuster le résultat</h2>
+<p>La première réponse ne vous plaît pas ? Continuez la conversation.</p>
+<div class="moi"><small>VOUS ÉCRIVEZ</small><p>Fais plus court, en deux phrases, avec des mots simples.</p><button class="cp" type="button">📋 Copier le prompt</button></div>
+<div class="moi"><small>VOUS ÉCRIVEZ</small><p>Rends ce message un peu moins formel : je connais bien mon chef et nous utilisons WhatsApp.</p><button class="cp" type="button">📋 Copier le prompt</button></div>
+<div class="moi"><small>VOUS ÉCRIVEZ</small><p>Transforme ce message en e-mail, avec un objet clair.</p><button class="cp" type="button">📋 Copier le prompt</button></div>
+<h2 class="t" id="verifier">Avant d’envoyer, vérifiez</h2>
+<ul class="coches"><li>La date et l’heure sont exactes.</li><li>Le nom et « Monsieur » ou « Madame » sont corrects.</li><li>L’IA n’a pas ajouté de raison, de collègue remplaçant ou de promesse qui n’existe pas.</li><li>Aucun texte entre crochets ne reste dans le message.</li><li>Vous envoyez au bon contact, et pas dans un groupe.</li></ul>
+<h2 class="t" id="faq">Vos questions</h2>
+<details class="faq"><summary>L’IA peut-elle envoyer le message à ma place ?</summary><p>Avec cette méthode, non : vous copiez la réponse dans votre messagerie et vous l’envoyez vous-même. Cela vous laisse le temps de relire.</p></details>
+<details class="faq"><summary>Dois-je donner la raison de mon absence ?</summary><p>Cela dépend des règles de votre entreprise. Ne donnez pas plus de détails personnels que nécessaire, surtout sur votre santé.</p></details>
+<details class="faq"><summary>Puis-je coller un document de mon travail dans l’IA ?</summary><p>Évitez d’y mettre des informations confidentielles, des mots de passe ou des données sur des collègues et des clients.</p></details>
+<div class="limite"><b>Les limites de l’IA.</b> Elle ne connaît ni votre chef ni les habitudes de votre équipe. Elle propose, et c’est vous qui décidez.</div>
+<div class="partage"><h2>Un collègue en a besoin ?</h2><p>Envoyez-lui cette page.</p><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+</article>
+<footer><span>© 2026 YouTech</span><span class="fs"><a href={contact.youtube}>YouTube</a><a href={contact.tiktok}>TikTok</a><a href={contact.facebook}>Facebook</a><a href={contact.x}>X</a><a href="/contact">Contact</a></span></footer>
+<script is:inline>
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='✓ Prompt copié'},function(){b.textContent='Sélectionnez le texte pour le copier'})}});
+var w=document.getElementById('wa');w.href='https://wa.me/?text='+encodeURIComponent('Écrire à son chef avec l’IA '+location.href);
+</script>
+</body></html>
