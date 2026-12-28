@@ -3,7 +3,7 @@
 import toc from './cours2/sommaire.json';
 
 export const playlist = 'https://www.youtube.com/playlist?list=PLCfEgm00ULMM';
-export const pdf = '/pdf/YouTech_Cours2_Dessin_technique.pdf';
+export const pdf = 'https://pub-954873d947d540f383b2deb7cba7552e.r2.dev/robotique/YouTech_Cours2_support.pdf';
 export const base = '/cours/dessin-technique';
 export const intro = { video: 'ng1YdTEGiG8', duree: '1:43' };
 
