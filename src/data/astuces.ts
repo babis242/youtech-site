@@ -2,6 +2,15 @@
 // Pour ajouter une astuce : copiez un bloc, puis créez la page src/pages/astuces/<slug>.astro
 export const astuces = [
   {
+    slug: 'ecrire-a-son-chef',
+    titre: 'Écrire à son chef avec l’IA',
+    resume: 'Absence, retard ou congé : transformez « je viens pas demain » en un message poli et clair, avec des prompts à copier.',
+    theme: 'Au travail',
+    date: '28 décembre 2026',
+    lecture: '4 min',
+    image: '/img/astuces/message-chef.jpg',
+  },
+  {
     slug: 'faux-appel-banque',
     titre: 'Démasquer un faux appel de votre banque avec l’IA',
     resume: 'On vous annonce que votre compte sera bloqué et on vous demande un code ? La méthode complète, avec les prompts à copier et un entraînement. ',
@@ -15,6 +24,6 @@ export const astuces = [
 export const bientot = [
   { icone: '💼', titre: 'Préparer un entretien d’embauche', c: '#2563eb' },
   { icone: '📚', titre: 'Apprendre n’importe quel sujet', c: '#f97316' },
-  { icone: '✉️', titre: 'Écrire un e-mail difficile', c: '#ec4899' },
+  { icone: '📝', titre: 'Résumer un long document', c: '#ec4899' },
   { icone: '🔎', titre: 'Vérifier les réponses d’une IA', c: '#ef233c' },
 ];

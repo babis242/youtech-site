@@ -29,10 +29,15 @@ const [une, ...autres] = astuces;
   </a>
 
   {autres.length > 0 && (
-    <div class="az-grid">
+    <div class="az-autres">
       {autres.map((a) => (
-        <a class="az-card" href={`/astuces/${a.slug}`}>
-          <b>{a.theme}</b><h4>{a.titre}</h4><span>{a.lecture} →</span>
+        <a class="az-mini" href={`/astuces/${a.slug}`}>
+          <img src={a.image} alt="" loading="lazy" />
+          <div>
+            <b>{a.theme}</b>
+            <h4>{a.titre}</h4>
+            <span>Lire l’astuce · {a.lecture} →</span>
+          </div>
         </a>
       ))}
     </div>
