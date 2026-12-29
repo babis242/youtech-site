@@ -1,0 +1,108 @@
+---
+// src/pages/astuces/onduleur-batterie-coupure.astro
+import { contact } from '../../data/contact';
+import '../../styles/astuces.css';
+
+// Collez ici le lien YouTube de la vidéo après publication (laissez vide sinon)
+const video = '';
+---
+
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Coupure de courant : bien choisir onduleur et batterie avec l’IA | YouTech</title>
+<meta name="description" content="Bilan de puissance, calcul de la batterie, choix de l’onduleur : la méthode détaillée avec l’IA, les prompts à copier et un calculateur.">
+<style is:inline>
+/* plan: studio tech sur blanc. héro = poste de simulation vivant, une couleur par expertise */
+:root{color-scheme:light;--bg:#fff;--soft:#f7f7f9;--ink:#0d1020;--mut:#000000;--line:#e9eaef;--r:#ef233c;--p:#ec4899;--b:#2563eb;--o:#f97316;
+--fd:"Sora",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--fb)}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.14;text-wrap:balance;margin:0;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding:0 20px}.sec{padding-block:80px}.sec h2{font-size:clamp(28px,3.6vw,44px);max-width:22ch}.sub{color:var(--mut);margin:12px 0 38px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--fb);padding:13px 22px;border-radius:12px;border:1px solid var(--r);background:var(--r);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(239,35,60,.55)}.btn.o{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+</head><body>
+
+<style is:inline>
+.top{position:sticky;top:0;z-index:5;padding:18px 20px 0;pointer-events:none}
+nav{pointer-events:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 10px 10px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px -22px rgba(13,16,32,.28)}
+.logo{display:flex;align-items:center;gap:12px;font:600 16px var(--fd);white-space:nowrap;justify-self:start}
+.logo img{width:44px;height:44px;object-fit:contain}
+.links{display:flex;gap:4px}
+.links a{font-size:15px;font-weight:500;padding:9px 16px;border-radius:11px;transition:background .2s,color .2s}
+.links a:hover{background:#fdf0f4;color:#be123c}
+nav .btn{justify-self:end;padding:11px 20px;background:var(--ink);border-color:var(--ink);white-space:nowrap}
+nav .btn:hover{background:var(--r);border-color:var(--r)}
+#cours,#logiciels,#formations,#expertises,#realisations,#processus,#faq,#contact{scroll-margin-top:80px}
+@media(max-width:1080px){.links{display:none}nav{grid-template-columns:1fr auto}}
+@media(max-width:520px){.top{padding:12px 12px 0}.logo span{display:none}nav .btn{padding:10px 14px}}
+</style>
+<div class="top"><nav><a class="logo" href="/"><img src="/logo.png" alt="" width="44" height="44"><span>YouTech</span></a>
+<div class="links"><a href="/cours">Cours</a><a href="/astuces">Astuces IA</a><a href="/formations#logiciels">Logiciels</a><a href="/formations">Formations</a><a href="/#realisations">Projets</a><a href="/#expertises">Services</a></div>
+<a class="btn" href="/contact">Me contacter</a></nav></div>
+<header class="as-cover"><div class="w as-cg"><div><a href="/astuces" class="retour">← Toutes les astuces</a><span class="as-tag">⚡ Énergie · 9 min</span>
+<h1>Coupure de courant : bien choisir <em>onduleur et batterie</em> avec l’IA</h1><p>Tenir 4 heures sans courant sans acheter au hasard : le bilan de puissance, le calcul et les vérifications, pas à pas.</p><a class="btn" href="#etapes">Voir la méthode ↓</a></div>
+<figure><img src="/img/astuces/onduleur-batterie.jpg" alt="Un homme souriant dans son salon éclairé pendant une coupure de courant"></figure></div></header>
+<style is:inline>
+.tab{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:16px}.tab table{width:100%;border-collapse:collapse;font-size:15px;min-width:460px}
+.tab th,.tab td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}.tab th{background:var(--soft);font-family:var(--fd);font-size:13px}.tab tr:last-child td{border-bottom:0}
+.form{font:600 18px var(--fd);text-align:center;padding:18px;border-radius:16px;background:var(--soft);border-left:5px solid var(--b);overflow-wrap:anywhere}
+.calc{border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0 30px;box-shadow:0 18px 40px -28px rgba(13,16,32,.4)}
+.calc .l{display:grid;grid-template-columns:1fr 70px 90px 70px;gap:8px;margin-bottom:8px;align-items:center;font-size:15px}.calc input{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;font:500 15px var(--fb)}
+.calc .res{margin-top:14px;padding:16px;border-radius:14px;background:#0d1020;color:#fff}.calc .res b{font:600 24px var(--fd);color:#f9a8d4}
+</style>
+<article class="as-art">
+<p class="chapo">La vidéo vous montre la démarche. Ici, vous avez les détails : les mesures à faire, les formules, les prompts à copier, un calculateur et les erreurs qui coûtent cher.</p>
+{video && <p><a class="btn" href={video} target="_blank" rel="noopener">▶ Voir la vidéo</a></p>}
+<nav class="sommaire" aria-label="Sommaire"><a href="#etapes">La méthode</a><a href="#batterie">La batterie</a><a href="#onduleur">L’onduleur</a><a href="#calcul">Calculateur</a><a href="#modeles">Les modèles</a><a href="#erreurs">Erreurs</a><a href="#securite">Sécurité</a><a href="#faq">Questions</a></nav>
+<div class="regle"><span>🔋</span><p><b>La règle d’or</b>Deux questions différentes : <strong>combien de puissance</strong> en même temps (l’onduleur, en watts) et <strong>combien d’énergie</strong> au total (la batterie, en wattheures).</p></div>
+<h2 class="t" id="etapes">La méthode, pas à pas</h2>
+<section class="etape"><div class="num">1</div><div class="corps"><h3>Listez et mesurez vos appareils</h3><p>Pour chaque appareil, notez la quantité, la puissance et le temps de marche. L’étiquette donne une indication ; une <b>prise wattmètre</b> donne la consommation réelle. Laissez-la 24 heures sur le réfrigérateur, qui s’arrête et redémarre sans cesse.</p><p>Les fers à repasser, plaques électriques, chauffe-eau et climatiseurs consomment beaucoup : laissez-les hors du circuit secouru.</p></div></section>
+<section class="etape"><div class="num">2</div><div class="corps"><h3>Faites le bilan de puissance avec l’IA</h3><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Agis comme un électricien expérimenté. Aide-moi à faire le bilan de puissance pour 4 h de coupure : 5 lampes LED de 10 W, 1 télé de 80 W, 1 ventilateur de 60 W, 1 routeur de 10 W, 1 réfrigérateur de 150 W qui marche 50 % du temps. Présente un tableau, montre tes formules et tes hypothèses, et pose-moi des questions s’il manque des données.</p><button class="cp" type="button">📋 Copier le prompt</button></div><p>Voici le résultat attendu pour notre exemple :</p><div class="tab"><table><thead><tr><th>Appareil</th><th>Puissance moyenne</th><th>Énergie sur 4 h</th></tr></thead><tbody><tr><td>5 lampes LED</td><td>50 W</td><td>200 Wh</td></tr><tr><td>Télévision</td><td>80 W</td><td>320 Wh</td></tr><tr><td>Ventilateur</td><td>60 W</td><td>240 Wh</td></tr><tr><td>Routeur</td><td>10 W</td><td>40 Wh</td></tr><tr><td>Réfrigérateur (150 W × 50 %)</td><td>75 W</td><td>300 Wh</td></tr><tr><td><b>Total</b></td><td><b>275 W</b></td><td><b>1 100 Wh</b></td></tr></tbody></table></div></div></section>
+<h2 class="t" id="batterie">Dimensionner la batterie</h2>
+<p>Une batterie de 1 100 Wh ne suffit pas. Trois choses réduisent l’énergie disponible : les pertes de l’onduleur, la part qu’on évite de décharger et le vieillissement.</p>
+<p class="form">Batterie = 1 100 Wh ÷ (0,85 × 0,80 × 0,80) ≈ 2 022 Wh</p>
+<div class="tab"><table><thead><tr><th>Coefficient</th><th>Valeur retenue</th><th>Signification</th></tr></thead><tbody><tr><td>Rendement de l’onduleur</td><td>0,85</td><td>15 % perdus dans la conversion</td></tr><tr><td>Profondeur de décharge</td><td>0,80</td><td>on garde 20 % en réserve</td></tr><tr><td>Fin de vie</td><td>0,80</td><td>la batterie usée garde 80 % de sa capacité</td></tr></tbody></table></div>
+<p>Ce sont des hypothèses prudentes : remplacez-les par les valeurs des fiches techniques. L’onduleur consomme aussi à vide. Avec 20 W par exemple, soit 80 Wh sur 4 heures, le besoin monte à environ <b>2,2 kWh</b>. Une batterie LiFePO4 de <b>2,56 kWh</b> laisse une marge.</p>
+<p>Pour passer aux ampères-heures : <b>Ah = Wh ÷ tension</b>. 2,56 kWh correspondent à 200 Ah en 12,8 V, ou 100 Ah en 25,6 V.</p>
+<h2 class="t" id="onduleur">Choisir l’onduleur</h2>
+<p>Ici, tout fonctionnant en même temps demande 350 W. Le moteur du réfrigérateur appelle brièvement beaucoup plus au démarrage : avec une hypothèse de 6 fois sa puissance, le pic atteint environ 1 100 W. Un onduleur <b>pur sinus</b> de <b>1 000 W continus</b> et <b>2 000 W en pointe</b> convient à cet exemple.</p>
+<p>Regardez aussi le courant côté batterie, à pleine charge :</p>
+<div class="tab"><table><thead><tr><th>Système</th><th>Courant pour 1 000 W (rendement 85 %)</th><th>Conséquence</th></tr></thead><tbody><tr><td>12,8 V</td><td>environ 92 A</td><td>gros câbles, BMS à vérifier</td></tr><tr><td>25,6 V</td><td>environ 46 A</td><td>deux fois moins de courant</td></tr></tbody></table></div>
+<p>Vérifiez que le <b>BMS</b> (le circuit de protection de la batterie) accepte ce courant et la pointe au démarrage. Vérifiez enfin la <b>recharge</b> : nous prélevons environ 1,3 kWh par coupure. Avec un chargeur de 20 A en 25,6 V, comptez près de 3 heures pour les récupérer.</p>
+<h2 class="t" id="calcul">Calculez pour votre maison</h2>
+<div class="calc"><div class="l"><b>Appareil</b><b>Qté</b><b>Watts</b><b>Marche %</b></div>
+<div class="l a"><span>Lampes</span><input type="number" min="0" value="5" aria-label="Quantité Lampes"><input type="number" min="0" value="10" aria-label="Watts Lampes"><input type="number" min="0" max="100" value="100" aria-label="Temps de marche Lampes"></div><div class="l a"><span>Télévision</span><input type="number" min="0" value="1" aria-label="Quantité Télévision"><input type="number" min="0" value="80" aria-label="Watts Télévision"><input type="number" min="0" max="100" value="100" aria-label="Temps de marche Télévision"></div><div class="l a"><span>Ventilateur</span><input type="number" min="0" value="1" aria-label="Quantité Ventilateur"><input type="number" min="0" value="60" aria-label="Watts Ventilateur"><input type="number" min="0" max="100" value="100" aria-label="Temps de marche Ventilateur"></div><div class="l a"><span>Routeur</span><input type="number" min="0" value="1" aria-label="Quantité Routeur"><input type="number" min="0" value="10" aria-label="Watts Routeur"><input type="number" min="0" max="100" value="100" aria-label="Temps de marche Routeur"></div><div class="l a"><span>Réfrigérateur</span><input type="number" min="0" value="1" aria-label="Quantité Réfrigérateur"><input type="number" min="0" value="150" aria-label="Watts Réfrigérateur"><input type="number" min="0" max="100" value="50" aria-label="Temps de marche Réfrigérateur"></div><div class="l a"><span>Autre</span><input type="number" min="0" value="0" aria-label="Quantité Autre"><input type="number" min="0" value="0" aria-label="Watts Autre"><input type="number" min="0" max="100" value="100" aria-label="Temps de marche Autre"></div>
+<div class="l"><span>Durée de coupure (heures)</span><input id="h" type="number" min="1" value="4" aria-label="Durée en heures"></div><div class="res" id="res" aria-live="polite"></div></div>
+<p>Ce calculateur ne compte ni la consommation à vide de l’onduleur ni les pointes de démarrage. Il donne un ordre de grandeur, pas un devis.</p>
+<h2 class="t" id="modeles">Comparer les modèles avec l’IA</h2>
+<p>Activez la recherche web de votre assistant, puis demandez :</p>
+<div class="moi"><small>VOUS ÉCRIVEZ</small><p>Recherche dans les catalogues officiels des constructeurs 3 solutions onduleur et batterie : onduleur pur sinus 1000 W continus et 2000 W en pointe, batterie LiFePO4 d’environ 2,5 kWh, tensions compatibles. Compare-les dans un tableau : puissance, capacité, courant maximal du BMS, protections, garantie, disponibilité dans mon pays. Donne le lien de chaque fiche technique et n’invente aucune donnée.</p><button class="cp" type="button">📋 Copier le prompt</button></div>
+<p>Ensuite, demandez-lui de critiquer votre choix :</p>
+<div class="moi"><small>VOUS ÉCRIVEZ</small><p>Voici mon choix : [modèle d’onduleur], [modèle de batterie]. Agis comme un relecteur exigeant. Vérifie la compatibilité, les courants, la recharge et les protections. Liste les cas où l’installation peut tomber en panne et comment tester chacun.</p><button class="cp" type="button">📋 Copier le prompt</button></div>
+<p><b>Important :</b> une IA peut inventer une référence ou une caractéristique. Ouvrez chaque fiche technique avant d’acheter.</p>
+<h2 class="t" id="erreurs">5 erreurs qui coûtent cher</h2>
+<div class="formes"><div style="--c:#ef233c"><i>🔢</i><b>Confondre W et Wh</b><p>Les watts choisissent l’onduleur, les wattheures choisissent la batterie.</p></div><div style="--c:#ec4899"><i>〰️</i><b>Un onduleur non sinusoïdal</b><p>Moteurs et électronique peuvent mal fonctionner ou chauffer.</p></div><div style="--c:#2563eb"><i>🧊</i><b>Oublier le démarrage</b><p>Le réfrigérateur peut faire disjoncter un onduleur trop juste.</p></div><div style="--c:#f97316"><i>⏳</i><b>Oublier la recharge</b><p>La batterie doit être pleine avant la coupure suivante.</p></div><div style="--c:#ef233c"><i>🏷️</i><b>Croire la publicité</b><p>Seule la fiche technique du fabricant fait foi.</p></div></div>
+<div class="urgence" id="securite"><h2>⚠️ Sécurité : à respecter absolument</h2><ol><li><b>Jamais</b> d’onduleur branché sur l’installation de la maison sans inverseur de source : le courant peut repartir vers le réseau et électrocuter un technicien.</li><li><b>Protégez</b> la batterie avec un fusible ou un disjoncteur continu placé près d’elle.</li><li><b>Dimensionnez</b> les câbles selon le courant, avec des connexions bien serrées.</li><li><b>Installez</b> le tout au sec, au frais et aéré, hors de portée des enfants.</li><li><b>Confiez</b> le raccordement à un électricien qualifié.</li></ol></div>
+<h2 class="t" id="faq">Vos questions</h2>
+<details class="faq"><summary>Puis-je utiliser une batterie de voiture ?</summary><p>Elle est faite pour démarrer un moteur, pas pour être déchargée longuement. Avec une batterie au plomb adaptée et une décharge limitée à 50 %, notre exemple demanderait environ 3,2 kWh.</p></details>
+<details class="faq"><summary>Et avec des panneaux solaires ?</summary><p>Ils servent à recharger la batterie. Il faut alors dimensionner aussi les panneaux et le régulateur, selon l’ensoleillement du lieu.</p></details>
+<details class="faq"><summary>Je veux tenir 8 heures.</summary><p>L’énergie double, donc la batterie aussi : environ 4 kWh avec les mêmes hypothèses. L’onduleur ne change pas si les appareils restent les mêmes.</p></details>
+<div class="limite"><b>Les limites de l’IA.</b> Elle calcule avec les données que vous lui donnez. Elle ne voit ni vos câbles ni votre tableau électrique, et ne remplace pas un électricien.</div>
+<div class="partage"><h2>Partagez avec vos proches</h2><p>Avant leur prochain achat, faites le bilan de puissance ensemble.</p><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+</article>
+<footer><span>© 2026 YouTech</span><span class="fs"><a href={contact.youtube}>YouTube</a><a href={contact.tiktok}>TikTok</a><a href={contact.facebook}>Facebook</a><a href={contact.x}>X</a><a href="/contact">Contact</a></span></footer>
+<script is:inline>
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='✓ Prompt copié'},function(){b.textContent='Sélectionnez le texte pour le copier'})}});
+document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Coupure de courant : bien choisir onduleur et batterie '+location.href);
+(function(){var f=function(v){return Math.max(0,parseFloat(v)||0)},n=function(x,d){return x.toLocaleString('fr-FR',{maximumFractionDigits:d||0})};
+function c(){var p=0,s=0;document.querySelectorAll('.calc .a').forEach(function(l){var i=l.querySelectorAll('input'),w=f(i[0].value)*f(i[1].value);s+=w;p+=w*Math.min(100,f(i[2].value))/100});
+var e=p*f(document.getElementById('h').value),b=e/(.85*.8*.8);
+document.getElementById('res').innerHTML='Puissance moyenne : '+n(p)+' W · tout allumé : '+n(s)+' W<br>Énergie utile : '+n(e)+' Wh<br>Batterie LiFePO4 conseillée : au moins <b>'+n(b/1000,1)+' kWh</b>'}
+document.querySelectorAll('.calc input').forEach(function(i){i.oninput=c});c()})();
+</script>
+</body></html>

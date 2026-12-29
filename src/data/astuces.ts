@@ -2,6 +2,15 @@
 // Pour ajouter une astuce : copiez un bloc, puis créez la page src/pages/astuces/<slug>.astro
 export const astuces = [
   {
+    slug: 'onduleur-batterie-coupure',
+    titre: 'Coupure de courant : bien choisir onduleur et batterie avec l’IA',
+    resume: 'Bilan de puissance, calcul de la batterie et choix de l’onduleur : la méthode détaillée, les prompts à copier et un calculateur.',
+    theme: 'Énergie',
+    date: '29 décembre 2026',
+    lecture: '9 min',
+    image: '/img/astuces/onduleur-batterie.jpg',
+  },
+  {
     slug: 'ecrire-a-son-chef',
     titre: 'Écrire à son chef avec l’IA',
     resume: 'Absence, retard ou congé : transformez « je viens pas demain » en un message poli et clair, avec des prompts à copier.',
