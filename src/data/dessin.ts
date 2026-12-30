@@ -9,7 +9,7 @@ export const intro = { video: 'ng1YdTEGiG8', duree: '1:43' };
 
 export const chapitres = [
   { slug: 'chapitre-1', titre: 'Le langage du plan ', video: 'tpKa7XN8gyg', duree: '5:50',
-    desc: 'Les documents d’un projet, la feuille et le cartouche, les types de traits, les échelles et une méthode pour lire un plan.' },
+    desc: 'Les documents d’un projet, la feuille et le cartouche, les types de traits,  les échelles et une méthode pour lire un plan.' },
   { slug: 'chapitre-2', titre: 'Représenter un volume', video: 'yj23Y7csbUs', duree: '6:31',
     desc: 'La projection orthogonale, la disposition des vues, les perspectives et le passage des vues au volume.' },
   { slug: 'chapitre-3', titre: 'Coupes, sections et filetages', video: 'UtHHgW6nE0E', duree: '6:24',
