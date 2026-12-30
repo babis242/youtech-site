@@ -1,0 +1,92 @@
+---
+// src/pages/astuces/cable-qui-chauffe.astro
+import { contact } from '../../data/contact';
+import '../../styles/astuces.css';
+
+// Collez ici le lien YouTube de la vidéo après publication (laissez vide sinon)
+const video = '';
+---
+
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Câble qui chauffe : bien choisir la section avec l’IA | YouTech</title>
+<meta name="description" content="Grand four, rallonge ou nouvelle prise : calculer le courant, choisir la section du câble et le disjoncteur avec l’IA. Prompts et calculateur.">
+<style is:inline>
+/* plan: studio tech sur blanc. héro = poste de simulation vivant, une couleur par expertise */
+:root{color-scheme:light;--bg:#fff;--soft:#f7f7f9;--ink:#0d1020;--mut:#000000;--line:#e9eaef;--r:#ef233c;--p:#ec4899;--b:#2563eb;--o:#f97316;
+--fd:"Sora",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--fb)}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.14;text-wrap:balance;margin:0;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.w{max-width:1160px;margin:auto;padding:0 20px}.sec{padding-block:80px}.sec h2{font-size:clamp(28px,3.6vw,44px);max-width:22ch}.sub{color:var(--mut);margin:12px 0 38px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--fb);padding:13px 22px;border-radius:12px;border:1px solid var(--r);background:var(--r);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(239,35,60,.55)}.btn.o{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+</head><body>
+
+<style is:inline>
+.top{position:sticky;top:0;z-index:5;padding:18px 20px 0;pointer-events:none}
+nav{pointer-events:auto;max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 10px 10px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px -22px rgba(13,16,32,.28)}
+.logo{display:flex;align-items:center;gap:12px;font:600 16px var(--fd);white-space:nowrap;justify-self:start}
+.logo img{width:44px;height:44px;object-fit:contain}
+.links{display:flex;gap:4px}
+.links a{font-size:15px;font-weight:500;padding:9px 16px;border-radius:11px;transition:background .2s,color .2s}
+.links a:hover{background:#fdf0f4;color:#be123c}
+nav .btn{justify-self:end;padding:11px 20px;background:var(--ink);border-color:var(--ink);white-space:nowrap}
+nav .btn:hover{background:var(--r);border-color:var(--r)}
+#cours,#logiciels,#formations,#expertises,#realisations,#processus,#faq,#contact{scroll-margin-top:80px}
+@media(max-width:1080px){.links{display:none}nav{grid-template-columns:1fr auto}}
+@media(max-width:520px){.top{padding:12px 12px 0}.logo span{display:none}nav .btn{padding:10px 14px}}
+</style>
+<div class="top"><nav><a class="logo" href="/"><img src="/logo.png" alt="" width="44" height="44"><span>YouTech</span></a>
+<div class="links"><a href="/cours">Cours</a><a href="/astuces">Astuces IA</a><a href="/formations#logiciels">Logiciels</a><a href="/formations">Formations</a><a href="/#realisations">Projets</a><a href="/#expertises">Services</a></div>
+<a class="btn" href="/contact">Me contacter</a></nav></div>
+<style is:inline>
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.champs label{font:600 13px var(--fb);display:grid;gap:6px;min-width:0}.champs select{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;font:500 15px var(--fb);background:#fff}
+</style>
+<header class="as-cover"><div class="w as-cg"><div><a href="/astuces" class="retour">← Toutes les astuces</a><span class="as-tag">🔥 Sécurité électrique · 7 min</span>
+<h1>Câble qui chauffe&nbsp;: bien choisir <em>la section</em> avec l’IA</h1><p>Un gros appareil sur un câble trop fin, et l’incendie peut partir. Voici comment vérifier avant de brancher.</p><a class="btn" href="#etapes">Voir la méthode ↓</a></div>
+<figure><img src="/img/astuces/cable-qui-chauffe.jpg" alt="Un homme coupe le courant au tableau électrique pendant qu’un câble brûle au sol (scène générée par IA)"></figure></div></header>
+<article class="as-art">
+<p class="chapo">La vidéo vous montre le danger et la démarche. Ici, vous avez les détails : le calcul, les sections vendues dans le commerce, les prompts à copier, un calculateur et les erreurs à éviter.</p>
+{video && <p><a class="btn" href={video} target="_blank" rel="noopener">▶ Voir la vidéo</a></p>}
+<p><small>Les images de la vidéo sont générées par IA. Ne reproduisez pas cette scène.</small></p>
+<nav class="sommaire" aria-label="Sommaire"><a href="#pourquoi">Pourquoi ça brûle</a><a href="#etapes">La méthode</a><a href="#rallonge">Rallonges</a><a href="#fixe">Circuit fixe</a><a href="#calcul">Calculateur</a><a href="#erreurs">Erreurs</a><a href="#securite">En cas de feu</a><a href="#faq">Questions</a></nav>
+<div class="regle"><span>🔌</span><p><b>La règle d’or</b>Le <strong>disjoncteur protège le câble</strong>. Son calibre ne doit jamais dépasser ce que le câble supporte.</p></div>
+<h2 class="t" id="pourquoi">Pourquoi un câble brûle</h2>
+<p>Un câble n’est pas un tuyau parfait : il résiste au passage du courant et chauffe. Plus il est fin, plus il résiste. Et la chaleur augmente avec le <b>carré</b> du courant : deux fois plus de courant, c’est quatre fois plus de chaleur. Si l’isolant ne la supporte pas, il ramollit, fond, puis peut s’enflammer.</p>
+<h2 class="t" id="etapes">La méthode, pas à pas</h2>
+<section class="etape"><div class="num">1</div><div class="corps"><h3>Relevez quatre informations</h3><p>Avant d’interroger l’IA, notez :</p><ul class="coches"><li><b>La puissance</b> de chaque appareil, en watts, sur sa plaque signalétique.</li><li><b>La tension</b> du réseau : en général 230 V en monophasé.</li><li><b>La longueur</b> du câble, du tableau ou de la prise jusqu’à l’appareil.</li><li><b>La pose</b> : rallonge au sol, gaine encastrée, goulotte, extérieur, chaleur.</li></ul></div></section>
+<section class="etape"><div class="num">2</div><div class="corps"><h3>Calculez le courant</h3><p class="form">Courant = Puissance ÷ Tension &nbsp;·&nbsp; 3 500 W ÷ 230 V ≈ 15,2 A</p><p>Ce calcul convient aux appareils chauffants : four, fer, bouilloire, chauffe-eau. Pour un <b>moteur</b> (pompe, compresseur), prenez le courant indiqué sur la plaque et tenez compte du démarrage.</p></div></section>
+<section class="etape"><div class="num">3</div><div class="corps"><h3>Interrogez l’IA</h3><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Agis comme un électricien expérimenté. Je veux alimenter un appareil de 3 500 W sous 230 V monophasé, avec 10 m de câble en cuivre, posé en gaine encastrée. Selon la norme NF C 15-100, calcule le courant, puis propose la section du câble et le calibre du disjoncteur. Montre tes calculs, vérifie la chute de tension, cite tes hypothèses et pose-moi des questions s’il manque une information.</p><button class="cp" type="button">📋 Copier le prompt</button></div><p>Une bonne réponse annonce environ <b>15 A</b>, puis distingue une <b>rallonge</b> d’un <b>circuit fixe</b>. Si elle ne le fait pas, demandez-le.</p></div></section>
+<section class="etape"><div class="num">4</div><div class="corps"><h3>Faites-la se contredire</h3><div class="moi"><small>VOUS ÉCRIVEZ</small><p>Relis ta proposition comme un contrôleur sévère. Le disjoncteur protège-t-il bien le câble ? Que change une longueur de 30 m, un câble enroulé ou une forte chaleur ? Cite la règle utilisée et dis ce qu’un électricien doit vérifier sur place.</p><button class="cp" type="button">📋 Copier le prompt</button></div><p><b>Important :</b> une IA peut se tromper avec beaucoup d’assurance. Comparez sa réponse avec les tableaux ci-dessous et faites-la confirmer par un électricien.</p></div></section>
+<h2 class="t" id="rallonge">Rallonges : les sections vendues</h2><p>Sur l’étiquette, <b>3G1,5</b> signifie 3 conducteurs de 1,5 mm², dont la terre.</p><div class="tab"><table><thead><tr><th>Câble</th><th>Courant admissible</th><th>Puissance à 230 V</th><th>Pour 3 500 W (≈ 15 A)</th></tr></thead><tbody><tr><td>3G1 (1 mm²)</td><td>10 A</td><td>2 300 W</td><td><b>Insuffisant</b></td></tr><tr><td>3G1,5 (1,5 mm²)</td><td>16 A</td><td>3 680 W</td><td>Minimum, câble court et déroulé</td></tr><tr><td>3G2,5 (2,5 mm²)</td><td>25 A</td><td>5 750 W</td><td>Recommandé si la ligne est longue</td></tr></tbody></table></div><p>Ces repères valent pour un câble <b>entièrement déroulé</b>, à l’air libre. Enroulé, il évacue mal la chaleur : certains enrouleurs prévus pour environ 3 000 W déroulés tombent à 1 000 W enroulés. Lisez toujours l’étiquette.</p><p>Pour un four installé à demeure, ne comptez pas sur une rallonge : prévoyez sa propre prise.</p><h2 class="t" id="fixe">Circuit fixe : ce que demande la norme</h2><p>Dans une installation encastrée, la règle est plus exigeante que pour une rallonge. Voici les valeurs courantes de la norme <b>NF C 15-100</b> (conducteurs en cuivre) :</p><div class="tab"><table><thead><tr><th>Circuit</th><th>Section minimale</th><th>Disjoncteur maximal</th></tr></thead><tbody><tr><td>Éclairage</td><td>1,5 mm²</td><td>16 A</td></tr><tr><td>Prises courantes</td><td>1,5 mm²</td><td>16 A</td></tr><tr><td>Prises courantes</td><td>2,5 mm²</td><td>20 A</td></tr><tr><td><b>Four (circuit dédié)</b></td><td><b>2,5 mm²</b></td><td><b>20 A</b></td></tr><tr><td>Plaque de cuisson (monophasé)</td><td>6 mm²</td><td>32 A</td></tr></tbody></table></div><p>Donc, pour un <b>grand four</b> branché à demeure : <b>2,5 mm², disjoncteur 20 A, une seule prise</b>, même si le courant calculé n’est que de 15 A. La section de 1,5 mm² citée dans la vidéo est un minimum de rallonge. La règle applicable dans votre pays fait foi.</p><h2 class="t" id="calcul">Calculateur : courant et chute de tension</h2>
+<div class="calc"><div class="champs"><label>Puissance (W)<input id="p" type="number" min="0" value="3500"></label><label>Longueur (m)<input id="lg" type="number" min="1" value="25"></label><label>Section<select id="s"><option value="1">1 mm²</option><option value="1.5" selected>1,5 mm²</option><option value="2.5">2,5 mm²</option><option value="4">4 mm²</option><option value="6">6 mm²</option></select></label></div><div class="res" id="res" aria-live="polite"></div></div>
+<p>Calcul simplifié en 230 V monophasé : ΔU = 2 × 0,0225 × longueur × courant ÷ section. La norme limite en général la chute de tension à 5 % (3 % pour l’éclairage). Il ne tient pas compte de la pose ni de la chaleur.</p>
+<h2 class="t" id="erreurs">5 erreurs qui mettent le feu</h2>
+<div class="formes"><div style="--c:#ef233c"><i>🧶</i><b>Laisser l’enrouleur enroulé</b><p>La chaleur reste prisonnière au centre.</p></div><div style="--c:#ec4899"><i>🔌</i><b>Empiler les multiprises</b><p>Les puissances s’additionnent sur le même câble.</p></div><div style="--c:#2563eb"><i>📏</i><b>Oublier la longueur</b><p>Plus le câble est long, plus la tension chute.</p></div><div style="--c:#f97316"><i>🔁</i><b>Mettre un disjoncteur plus fort</b><p>Il ne coupe plus à temps : le câble chauffe.</p></div><div style="--c:#ef233c"><i>🧯</i><b>Ignorer les signes</b><p>Odeur de brûlé, prise chaude ou noircie : coupez et faites vérifier.</p></div></div><div class="urgence" id="securite"><h2>🔥 Si un câble brûle</h2><ol><li><b>Coupez</b> le courant au disjoncteur, seulement si vous pouvez l’atteindre sans danger.</li><li><b>Jamais d’eau</b> sur un appareil ou un câble sous tension.</li><li><b>Utilisez</b> un extincteur adapté (CO₂ ou poudre) si le feu est très petit.</li><li><b>Sortez</b> et appelez les pompiers si le feu grandit ou si la fumée gagne la pièce.</li><li><b>Ne remettez pas</b> le courant avant le passage d’un électricien.</li></ol></div>
+<h2 class="t" id="faq">Vos questions</h2>
+<details class="faq"><summary>Le disjoncteur ne saute pas, donc tout va bien ?</summary><p>Non. Il est choisi pour le câble de l’installation, pas pour une rallonge fine branchée dessus. Une rallonge de 10 A sur un circuit de 16 A peut chauffer sans que rien ne coupe.</p></details>
+<details class="faq"><summary>Une section plus grosse consomme-t-elle plus ?</summary><p>Non. L’appareil prend ce dont il a besoin. Un câble plus gros chauffe moins et perd moins de tension.</p></details>
+<details class="faq"><summary>Câble en aluminium ou en cuivre ?</summary><p>Les valeurs de cette page concernent le cuivre. L’aluminium demande d’autres sections et d’autres raccords : voyez un électricien.</p></details>
+<details class="faq"><summary>Comment repérer un câble douteux ?</summary><p>Demandez la section marquée sur la gaine, comparez avec l’emballage et méfiez-vous d’un câble très léger ou sans marquage.</p></details>
+<div class="limite"><b>Les limites de l’IA.</b> Elle calcule avec les données que vous lui donnez. Elle ne voit ni votre tableau, ni vos connexions, ni l’état des câbles. Elle vous guide, l’électricien confirme.</div>
+<p class="sources">Sources : <a href="https://selectra.info/energie/actualites/marche/rallonge-electrique-enrouleur-section-cable-puissance-maximale" target="_blank" rel="noopener">repères Nexans pour les rallonges (Selectra)</a> · <a href="https://assets.legrand.com/general/ouidoo/pdf/infographie-norme-nfc15100-grand-public.pdf" target="_blank" rel="noopener">norme NF C 15-100 (Legrand)</a> · <a href="https://www.leroymerlin.fr/produits/enrouleur-avec-terre-l-25-m-h05vv-f-3g1-5-mm2-lexman-95332113.html" target="_blank" rel="noopener">exemple d’enrouleur (Leroy Merlin)</a></p>
+<div class="partage"><h2>Partagez avec vos proches</h2><p>Ils ont peut-être une rallonge trop fine derrière un gros appareil.</p><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+</article>
+<footer><span>© 2026 YouTech</span><span class="fs"><a href={contact.youtube}>YouTube</a><a href={contact.tiktok}>TikTok</a><a href={contact.facebook}>Facebook</a><a href={contact.x}>X</a><a href="/contact">Contact</a></span></footer>
+<script is:inline>
+document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function(){b.textContent='✓ Prompt copié'},function(){b.textContent='Sélectionnez le texte pour le copier'})}});
+document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Câble qui chauffe : bien choisir la section '+location.href);
+(function(){var g=function(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)},n=function(x){return x.toLocaleString('fr-FR',{maximumFractionDigits:1})},max={'1':10,'1.5':16,'2.5':25};
+function c(){var s=g('s'),i=g('p')/230,du=2*0.0225*g('lg')*i/s,pc=du/230*100,m=max[String(s)],h='Courant : <b>'+n(i)+' A</b><br>Chute de tension : '+n(du)+' V, soit '+n(pc)+' %';
+if(m)h+='<br>'+(i>m?'⛔ Rallonge trop fine : ce câble supporte '+m+' A.':'✅ Rallonge déroulée : sous la limite de '+m+' A.');
+if(pc>5)h+='<br>⚠️ Chute supérieure à 5 % : prenez une section plus grosse ou raccourcissez.';
+if(i>16&&(!m||i<=m))h+='<br>⚠️ Au-delà de 16 A, une prise ordinaire ne convient pas.';
+document.getElementById('res').innerHTML=h}
+['p','lg','s'].forEach(function(id){document.getElementById(id).oninput=c});c()})();
+</script>
+</body></html>

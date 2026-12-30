@@ -2,6 +2,15 @@
 // Pour ajouter une astuce : copiez un bloc, puis créez la page src/pages/astuces/<slug>.astro
 export const astuces = [
   {
+    slug: 'cable-qui-chauffe',
+    titre: 'Câble qui chauffe : bien choisir la section avec l’IA',
+    resume: 'Grand four ou rallonge : calculez le courant, choisissez la section et le disjoncteur. Prompts à copier, calculateur et gestes en cas de feu.',
+    theme: 'Sécurité électrique',
+    date: '30 décembre 2026',
+    lecture: '7 min',
+    image: '/img/astuces/cable-qui-chauffe.jpg',
+  },
+  {
     slug: 'onduleur-batterie-coupure',
     titre: 'Coupure de courant : bien choisir onduleur et batterie avec l’IA',
     resume: 'Bilan de puissance, calcul de la batterie et choix de l’onduleur : la méthode détaillée, les prompts à copier et un calculateur.',
