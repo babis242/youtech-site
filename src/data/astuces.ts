@@ -2,6 +2,15 @@
 // Pour ajouter une astuce : copiez un bloc, puis créez la page src/pages/astuces/<slug>.astro
 export const astuces = [
   {
+    slug: 'planifier-son-annee',
+    titre: 'Planifier son année : Gemini remplit votre Google Agenda',
+    resume: 'Vos résolutions deviennent des rendez-vous, sans rien recopier : la méthode en 5 étapes, les prompts à copier et un générateur.',
+    theme: 'Organisation',
+    date: '1er janvier 2027',
+    lecture: '6 min',
+    image: '/img/astuces/planifier-son-annee.jpg',
+  },
+  {
     slug: 'cable-qui-chauffe',
     titre: 'Câble qui chauffe : bien choisir la section avec l’IA',
     resume: 'Grand four ou rallonge : calculez le courant, choisissez la section et le disjoncteur. Prompts à copier, calculateur et gestes en cas de feu.',
