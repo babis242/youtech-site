@@ -2,6 +2,15 @@
 // Pour ajouter une astuce : copiez un bloc, puis créez la page src/pages/astuces/<slug>.astro
 export const astuces = [
   {
+    slug: 'evier-bouche',
+    titre: 'Évier bouché : prenez une photo et suivez l’IA',
+    resume: 'Le plombier ne répond pas ? Seau, ventouse, siphon : la méthode en 6 étapes, le prompt à copier et les cas où il faut un professionnel.',
+    theme: 'À la maison',
+    date: '2 janvier 2027',
+    lecture: '5 min',
+    image: '/img/astuces/evier-bouche.jpg',
+  },
+  {
     slug: 'planifier-son-annee',
     titre: 'Planifier son année : Gemini remplit votre Google Agenda',
     resume: 'Vos résolutions deviennent des rendez-vous, sans rien recopier : la méthode en 5 étapes, les prompts à copier et un générateur.',
